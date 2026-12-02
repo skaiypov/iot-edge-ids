@@ -1,0 +1,38 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Datasets
+data/raw/
+data/processed/
+*.pcap
+*.pcapng
+
+# Model artifacts
+*.joblib
+*.pkl
+*.onnx
+
+# Logs and databases
+logs/
+*.log
+*.db
+*.sqlite3
+
+# Local benchmark information
+benchmarks/baseline.txt
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
