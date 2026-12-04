@@ -5,6 +5,7 @@ import csv
 import json
 import tempfile
 import time
+from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
 
@@ -43,47 +44,119 @@ def analyze_capture(model, source, name, work, max_flows):
 
 
 def render(results, model_name, window, max_flows):
+    """Render a compact, print-friendly technical report."""
     def e(value):
         return escape(str(value), quote=True)
 
-    cards = []
+    overview = []
+    details = []
     for r in results:
+        overview.append(f'''<tr>
+<th scope="row">{e(r['name'])}<small>{e(r['file'])}</small></th>
+<td>{r['packets']:,}</td><td>{r['flows']:,}</td><td>{r['benign']:,}</td>
+<td class="{'flag' if r['suspicious'] else ''}">{r['suspicious']:,}</td>
+<td>{r['suspicious_percent']:.2f}%</td><td>{r['seconds']:.3f}</td></tr>''')
+        if not r['alerts']:
+            details.append(f'''<section class="capture"><h3>{e(r['name'])}</h3>
+<p class="note">No suspicious predictions.</p></section>''')
+            continue
         alerts = ''.join(
             '<tr>' + ''.join(f'<td>{e(v)}</td>' for v in (
-                a['window_start'], a['src_ip'] + ':' + a['src_port'],
-                a['dst_ip'] + ':' + a['dst_port'], a['protocol'],
+                datetime.fromtimestamp(int(a['window_start']), timezone.utc).strftime('%Y-%m-%d %H:%M:%S'),
+                f"{a['src_ip']}:{a['src_port']}",
+                f"{a['dst_ip']}:{a['dst_port']}", a['protocol'],
                 a['total_packets'], a['total_bytes'])) + '</tr>'
             for a in r['alerts'])
-        if not alerts:
-            alerts = '<tr><td colspan="6">No suspicious predictions</td></tr>'
-        percent = r['suspicious_percent']
-        cards.append(f'''<section><h2>{e(r['name'])}</h2>
-<p class="muted">Input: {e(r['file'])}</p>
-<div class="grid">
-<div class="metric">Parsed packets<strong>{r['packets']:,}</strong></div>
-<div class="metric">Flow records<strong>{r['flows']:,}</strong></div>
-<div class="metric normal">Predicted benign<strong>{r['benign']:,}</strong></div>
-<div class="metric alert">Predicted suspicious<strong>{r['suspicious']:,}</strong></div>
-</div><div class="bar"><div style="width:{percent:.6f}%"></div></div>
-<p>{percent:.2f}% predicted suspicious · Pipeline time: {r['seconds']:.3f} s</p>
-<h3>First {len(r['alerts'])} suspicious flow records (maximum 20)</h3>
-<div class="tablewrap"><table><thead><tr><th>Window (Unix UTC)</th><th>Source</th><th>Destination</th><th>Protocol</th><th>Packets</th><th>IP bytes</th></tr></thead><tbody>{alerts}</tbody></table></div></section>''')
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8">
+        details.append(f'''<section class="capture"><h3>{e(r['name'])}</h3>
+<p class="note">Showing {len(r['alerts']):,} of {r['suspicious']:,} suspicious flow records (first 20 at most).</p>
+<div class="tablewrap"><table class="events"><thead><tr><th scope="col">Window start (UTC)</th><th scope="col">Source</th><th scope="col">Destination</th><th scope="col">Protocol</th><th scope="col">Packets</th><th scope="col">IP bytes</th></tr></thead><tbody>{alerts}</tbody></table></div></section>''')
+
+    return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IoT Edge IDS | Offline MVP</title><style>
-*{{box-sizing:border-box}}body{{background:#f0f4f8;color:#14243a;font:16px system-ui,sans-serif;margin:0}}main{{max-width:1200px;margin:auto;padding:32px 24px}}header{{background:#14243a;color:white;padding:28px;border-radius:16px}}h1{{margin:8px 0;font-size:36px}}h2{{margin:0}}.badge{{color:#b5e5ff;font-weight:700;letter-spacing:1px;font-size:13px}}section{{background:white;padding:24px;margin-top:22px;border:1px solid #dce4ec;border-radius:14px}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}}.metric{{background:#edf3f8;padding:16px;border-radius:10px;font-size:14px}}strong{{display:block;font-size:28px;margin-top:6px}}.normal{{color:#146445;background:#e7f5ed}}.alert{{color:#9b3527;background:#fceee9}}.bar{{height:12px;background:#b7dfc8;border-radius:10px;margin-top:20px;overflow:hidden}}.bar div{{height:100%;background:#c3543b}}.muted{{color:#526379}}.tablewrap{{overflow-x:auto}}table{{border-collapse:collapse;width:100%;font-size:13px}}td,th{{padding:10px;text-align:left;border-bottom:1px solid #e1e8ef;white-space:nowrap}}th{{background:#edf3f8}}footer{{margin-top:20px;color:#526379;font-size:14px;line-height:1.6}}
-</style></head><body><main><header><div class="badge">OFFLINE RESEARCH PROTOTYPE · V0.1</div><h1>IoT Edge IDS</h1><p>PCAP → Packet metadata → Bidirectional flows → Decision Tree → Alerts</p><p>Model: {e(model_name)} · Window: {window} s · Flow limit: {max_flows:,}</p></header>
-{''.join(cards)}<footer>Predictions are not verified attack labels. Input names are display-only; no labels are supplied to the classifier. This report is an offline demonstration, not a live monitoring dashboard or an independent accuracy evaluation. The pipeline supports Ethernet IPv4 TCP/UDP only and may reject unordered or over-capacity captures. Processing time includes CSV extraction, aggregation and inference, excluding model loading and report generation.</footer></main></body></html>'''
+<title>IoT Edge IDS | Offline Report</title>
+<style>
+* {{ box-sizing: border-box; }}
+body {{ margin: 0; background: #fff; color: #20252b; font: 14px/1.5 Arial, Helvetica, sans-serif; }}
+main {{ max-width: 1100px; margin: 0 auto; padding: 32px 28px; }}
+header {{ border-bottom: 2px solid #303841; padding-bottom: 16px; }}
+.kicker {{ font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #626a72; }}
+h1 {{ font-size: 27px; font-weight: 600; margin: 3px 0 4px; }}
+h2 {{ font-size: 17px; font-weight: 600; margin: 24px 0 9px; }}
+h3 {{ font-size: 14px; font-weight: 600; margin: 12px 0 2px; }}
+p {{ margin: 4px 0; }}
+.note, small {{ color: #59616a; }}
+small {{ display: block; font-weight: normal; font-size: 11px; }}
+.meta {{ display: flex; flex-wrap: wrap; gap: 5px 22px; margin-top: 12px; font-size: 12px; }}
+.meta span {{ white-space: nowrap; }}
+.tablewrap {{ overflow-x: auto; }}
+table {{ width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }}
+th, td {{ text-align: left; padding: 8px 9px; border-bottom: 1px solid #d9dde0; }}
+thead th {{ background: #f2f3f4; color: #3f4850; font-size: 11px; font-weight: 600; border-top: 1px solid #c6cbd0; border-bottom: 1px solid #aeb5bc; vertical-align: bottom; }}
+.overview td, .overview thead th:not(:first-child) {{ text-align: right; }}
+.overview td {{ white-space: nowrap; }}
+.overview tbody th {{ font-weight: 600; }}
+.flag {{ color: #962f2c; font-weight: 600; }}
+.events td {{ font: 12px/1.45 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: nowrap; }}
+.events td:nth-last-child(-n+2), .events th:nth-last-child(-n+2) {{ text-align: right; }}
+.capture {{ margin-bottom: 14px; }}
+footer {{ margin-top: 22px; padding-top: 10px; border-top: 1px solid #aeb5bc; color: #4f575e; font-size: 12px; }}
+@media (max-width: 600px) {{ main {{ padding: 16px; }} }}
+@page {{ size: A4; margin: 12mm; }}
+@media print {{
+  body {{ font-size: 10pt; }} main {{ max-width: none; padding: 0; }}
+  h1 {{ font-size: 19pt; }} h2 {{ font-size: 12pt; margin-top: 15px; }}
+  h3 {{ font-size: 10pt; }} header {{ padding-bottom: 10px; }}
+  table {{ font-size: 8.5pt; }} thead th {{ font-size: 8pt; }}
+  th, td {{ padding: 4px 5px; }} .events td {{ font-size: 8pt; }}
+  .tablewrap {{ overflow: visible; }} .events td {{ white-space: normal; overflow-wrap: anywhere; }}
+  .overview td {{ white-space: normal; }}
+  thead {{ display: table-header-group; }} tr {{ break-inside: avoid; }}
+  h2, h3 {{ break-after: avoid; }} footer {{ font-size: 8pt; margin-top: 10px; }}
+}}
+</style></head><body><main>
+<header><div class="kicker">Research prototype / v0.1</div><h1>IoT Edge IDS</h1>
+<p class="note">Offline network traffic analysis</p>
+<div class="meta"><span>Model: <b>{e(model_name)}</b></span><span>Window: <b>{window} s</b></span><span>Flow limit: <b>{max_flows:,}</b></span></div></header>
+<h2>Capture summary</h2>
+<div class="tablewrap"><table class="overview"><thead><tr><th scope="col">Capture / input</th><th scope="col">Parsed packets</th><th scope="col">Flow records</th><th scope="col">Predicted benign</th><th scope="col">Predicted suspicious</th><th scope="col">Suspicious (%)</th><th scope="col">Pipeline (s)</th></tr></thead><tbody>{''.join(overview)}</tbody></table></div>
+<h2>Suspicious flow records</h2>
+{''.join(details)}
+<footer><b>Scope and limitations.</b> Predictions are not verified attack labels. Input names are display-only; no labels are supplied to the classifier. This is an offline demonstration using pilot data, not live monitoring or an independent accuracy evaluation. Ethernet IPv4 TCP/UDP only; unordered or over-capacity captures may be rejected. Pipeline time includes CSV extraction, aggregation and inference, excluding model loading and report generation.</footer>
+</main></body></html>'''
+
+
+def render_summary(summary_path):
+    """Refresh the existing HTML report without running inference again."""
+    with summary_path.open(encoding='utf-8') as stream:
+        summary = json.load(stream)
+    if summary.get('mode') != 'offline_demo':
+        raise ValueError('Expected an offline demonstration summary')
+    html = render(summary['captures'], summary['model'],
+                  summary['window_seconds'], summary['max_flows'])
+    output = summary_path.with_name('index.html')
+    temporary = output.with_suffix('.html.tmp')
+    temporary.write_text(html, encoding='utf-8')
+    temporary.replace(output)
+    print(f'Report refreshed: {output}')
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--model', type=Path, required=True)
-    parser.add_argument('--capture', nargs=2, action='append', required=True,
+    parser.add_argument('--render-summary', type=Path, help='Refresh HTML from an existing summary.json')
+    parser.add_argument('--model', type=Path)
+    parser.add_argument('--capture', nargs=2, action='append',
                         metavar=('DISPLAY_NAME', 'PCAP_PATH'))
-    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--output', type=Path)
     parser.add_argument('--max-flows', type=int, default=50000)
     args = parser.parse_args()
+    if args.render_summary is not None:
+        if args.model or args.capture or args.output:
+            parser.error('--render-summary cannot be combined with capture processing options')
+        render_summary(args.render_summary)
+        return
+    if not (args.model and args.capture and args.output):
+        parser.error('--model, --capture and --output are required for capture processing')
     if args.max_flows <= 0:
         parser.error('--max-flows must be positive')
     if args.output.exists():
