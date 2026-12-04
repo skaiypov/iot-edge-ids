@@ -1,0 +1,154 @@
+=== FEATURE LEAKAGE AUDIT ===
+0 protocol
+1 duration_ms
+2 total_packets
+3 forward_packets
+4 backward_packets
+5 total_bytes
+6 forward_bytes
+7 backward_bytes
+8 mean_packet_size
+9 min_packet_size
+10 max_packet_size
+11 syn_count
+12 ack_count
+13 fin_count
+14 rst_count
+
+=== TRAIN/TEST OVERLAP ===
+Unique train vectors: 11377
+Unique test vectors: 5719
+Seen test records: 54251
+Unseen test records: 30451
+Overlap rate: 64.0493%
+Seen with same label: 54239
+Seen with opposite label: 4335
+
+=== PERFORMANCE BY FEATURE NOVELTY ===
+
+Previously seen feature vectors
+Records: 54251
+Benign: 4517
+Attack: 49734
+Accuracy: 99.9465%
+FPR: 0.1328%
+Recall: 99.9538%
+Balanced accuracy: 99.9105%
+F1-score: 99.9708%
+
+Previously unseen feature vectors
+Records: 30451
+Benign: 5638
+Attack: 24813
+Accuracy: 99.8128%
+FPR: 0.0000%
+Recall: 99.7703%
+Balanced accuracy: 99.8851%
+F1-score: 99.8850%
+
+=== OVERLAP BY CAPTURE ===
+attacks/dos_tcp/DoS-TCP_Flood1.pcap
+  Overlap: 0.0242%
+  Unseen records: 24787
+attacks/dos_udp/DoS-UDP_Flood1.pcap
+  Overlap: 99.9477%
+  Unseen records: 26
+benign/BenignTraffic2.pcap
+  Overlap: 44.5364%
+  Unseen records: 3015
+benign/BenignTraffic3.pcap
+  Overlap: 44.4162%
+  Unseen records: 2623
+
+=== DECISION RULES ===
+|--- max_packet_size <= 40.50
+|   |--- ack_count <= 1.50
+|   |   |--- max_packet_size <= 28.50
+|   |   |   |--- class: 1
+|   |   |--- max_packet_size >  28.50
+|   |   |   |--- protocol <= 11.50
+|   |   |   |   |--- truncated branch of depth 4
+|   |   |   |--- protocol >  11.50
+|   |   |   |   |--- truncated branch of depth 3
+|   |--- ack_count >  1.50
+|   |   |--- duration_ms <= 16.19
+|   |   |   |--- class: 0
+|   |   |--- duration_ms >  16.19
+|   |   |   |--- class: 0
+|--- max_packet_size >  40.50
+|   |--- backward_bytes <= 34.00
+|   |   |--- ack_count <= 4.50
+|   |   |   |--- min_packet_size <= 46.00
+|   |   |   |   |--- class: 0
+|   |   |   |--- min_packet_size >  46.00
+|   |   |   |   |--- truncated branch of depth 5
+|   |   |--- ack_count >  4.50
+|   |   |   |--- class: 0
+|   |--- backward_bytes >  34.00
+|   |   |--- duration_ms <= 76.45
+|   |   |   |--- backward_bytes <= 50.00
+|   |   |   |   |--- truncated branch of depth 3
+|   |   |   |--- backward_bytes >  50.00
+|   |   |   |   |--- truncated branch of depth 5
+|   |   |--- duration_ms >  76.45
+|   |   |   |--- duration_ms <= 179.62
+|   |   |   |   |--- truncated branch of depth 5
+|   |   |   |--- duration_ms >  179.62
+|   |   |   |   |--- truncated branch of depth 5
+
+
+=== FEATURE ABLATION ===
+
+All features
+Records: 84702
+Benign: 10155
+Attack: 74547
+Accuracy: 99.8985%
+FPR: 0.0591%
+Recall: 99.8927%
+Balanced accuracy: 99.9168%
+F1-score: 99.9423%
+
+Maximum packet size only
+Records: 84702
+Benign: 10155
+Attack: 74547
+Accuracy: 99.7544%
+FPR: 1.2703%
+Recall: 99.8940%
+Balanced accuracy: 99.3119%
+F1-score: 99.8605%
+
+Protocol only
+Records: 84702
+Benign: 10155
+Attack: 74547
+Accuracy: 37.2352%
+FPR: 33.6091%
+Recall: 33.2636%
+Balanced accuracy: 49.8273%
+F1-score: 48.2634%
+
+Without maximum packet size
+Records: 84702
+Benign: 10155
+Attack: 74547
+Accuracy: 70.6371%
+FPR: 0.3742%
+Recall: 66.6881%
+Balanced accuracy: 83.1570%
+F1-score: 79.9910%
+
+Without all packet size and byte features
+Records: 84702
+Benign: 10155
+Attack: 74547
+Accuracy: 94.7286%
+FPR: 43.4564%
+Recall: 99.9302%
+Balanced accuracy: 78.2369%
+F1-score: 97.0904%
+
+Audit completed.
+Original model was not modified.
+Reserved attack records were not evaluated.

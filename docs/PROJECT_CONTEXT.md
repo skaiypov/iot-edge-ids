@@ -94,3 +94,61 @@ They are functional tests, not throughput benchmarks.
 - Use consistent training and inference features.
 - Record hardware and software configurations.
 - Report actual experimental results and limitations.
+
+## Pilot Model Audit — 2026-12-04
+
+- Pilot Decision Tree accuracy: 99.8985%.
+- Train/test feature overlap: 64.0493%.
+- UDP Flood test feature overlap: 99.9477%.
+- TCP Flood test feature overlap: 0.0242%.
+- Maximum packet size importance: 92.03%.
+- Maximum packet size-only accuracy: 99.7544%.
+- F1-score without maximum packet size: 79.9910%.
+- FPR without all packet size features: 43.4564%.
+
+The audit identified a substantial risk of
+dataset-specific shortcut learning.
+
+No direct target leakage has been identified.
+Capture independence and external generalization
+remain unverified.
+
+The pilot test set is now considered diagnostic
+and must not serve as the final untouched test set.
+
+## Revised Research Priorities
+
+1. Improve temporal dataset sampling.
+2. Investigate packet size distributions.
+3. Introduce contextual traffic features.
+4. Establish independent evaluation splits.
+5. Compare lightweight ML models.
+6. Evaluate previously unseen attacks.
+7. Perform external validation where feasible.
+
+## Preliminary Edge Benchmark
+
+Orange Pi Zero 3, 84702 verification records:
+
+Standard inference, batch size 1:
+- Peak RSS: 106780 KiB
+- Mean inference: 764.314 us
+- Throughput: 1224.88 records/s
+
+Lightweight inference, batch size 1:
+- Peak RSS: 11756 KiB
+- Mean inference: 38.791 us
+- Throughput: 11847.84 records/s
+
+Standard inference, batch size 256:
+- Peak RSS: 107704 KiB
+- Mean inference: 11.065 us
+- Throughput: 19459.81 records/s
+
+Lightweight inference, batch size 256:
+- Peak RSS: 12596 KiB
+- Mean inference: 34.454 us
+- Throughput: 13937.24 records/s
+
+All four configurations produced identical predictions.
+Results are based on single benchmark runs.
