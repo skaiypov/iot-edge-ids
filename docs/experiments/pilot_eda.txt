@@ -1,0 +1,159 @@
+=== DATASET SUMMARY ===
+Total flows: 212210
+Benign: 25163
+Malicious: 187047
+Majority baseline: 88.14%
+
+=== FEATURE DUPLICATES ===
+Unique feature vectors: 23560
+Repeated feature rows: 188650
+Conflicting feature vectors: 79
+Rows with conflicting labels: 13867
+
+=== CAPTURE ANALYSIS ===
+{
+  "capture": "benign/BenignTraffic.pcap",
+  "flows": 9824,
+  "packets": 46224,
+  "single_packet_percent": 36.54,
+  "zero_duration_percent": 36.54,
+  "tcp_flows": 3556,
+  "udp_flows": 6268,
+  "first_window_utc": "2022-10-07T17:15:00+00:00",
+  "last_window_utc": "2022-10-07T17:26:25+00:00",
+  "window_span_seconds": 690,
+  "occupied_windows": 138,
+  "max_flows_per_window": 97,
+  "max_packets_per_flow": 696,
+  "boundary_window_flows": 96
+}
+{
+  "capture": "benign/BenignTraffic1.pcap",
+  "flows": 5184,
+  "packets": 47851,
+  "single_packet_percent": 45.06,
+  "zero_duration_percent": 45.06,
+  "tcp_flows": 1837,
+  "udp_flows": 3347,
+  "first_window_utc": "2022-10-08T02:30:25+00:00",
+  "last_window_utc": "2022-10-08T02:38:00+00:00",
+  "window_span_seconds": 460,
+  "occupied_windows": 92,
+  "max_flows_per_window": 79,
+  "max_packets_per_flow": 785,
+  "boundary_window_flows": 38
+}
+{
+  "capture": "benign/BenignTraffic2.pcap",
+  "flows": 5436,
+  "packets": 47754,
+  "single_packet_percent": 44.94,
+  "zero_duration_percent": 44.94,
+  "tcp_flows": 1870,
+  "udp_flows": 3566,
+  "first_window_utc": "2022-10-08T09:45:20+00:00",
+  "last_window_utc": "2022-10-08T09:53:20+00:00",
+  "window_span_seconds": 485,
+  "occupied_windows": 97,
+  "max_flows_per_window": 77,
+  "max_packets_per_flow": 774,
+  "boundary_window_flows": 81
+}
+{
+  "capture": "benign/BenignTraffic3.pcap",
+  "flows": 4719,
+  "packets": 47772,
+  "single_packet_percent": 45.07,
+  "zero_duration_percent": 45.07,
+  "tcp_flows": 1543,
+  "udp_flows": 3176,
+  "first_window_utc": "2022-10-08T17:47:20+00:00",
+  "last_window_utc": "2022-10-08T17:54:35+00:00",
+  "window_span_seconds": 440,
+  "occupied_windows": 88,
+  "max_flows_per_window": 86,
+  "max_packets_per_flow": 829,
+  "boundary_window_flows": 60
+}
+{
+  "capture": "attacks/dos_tcp/DoS-TCP_Flood.pcap",
+  "flows": 44398,
+  "packets": 49875,
+  "single_packet_percent": 88.98,
+  "zero_duration_percent": 88.99,
+  "tcp_flows": 44263,
+  "udp_flows": 135,
+  "first_window_utc": "2022-07-22T14:41:30+00:00",
+  "last_window_utc": "2022-07-22T14:49:05+00:00",
+  "window_span_seconds": 460,
+  "occupied_windows": 8,
+  "max_flows_per_window": 27904,
+  "max_packets_per_flow": 92,
+  "boundary_window_flows": 16338
+}
+{
+  "capture": "attacks/dos_tcp/DoS-TCP_Flood1.pcap",
+  "flows": 24793,
+  "packets": 49967,
+  "single_packet_percent": 0.05,
+  "zero_duration_percent": 99.93,
+  "tcp_flows": 24776,
+  "udp_flows": 17,
+  "first_window_utc": "2022-07-22T19:00:50+00:00",
+  "last_window_utc": "2022-07-22T19:00:50+00:00",
+  "window_span_seconds": 5,
+  "occupied_windows": 1,
+  "max_flows_per_window": 24793,
+  "max_packets_per_flow": 210,
+  "boundary_window_flows": 24793
+}
+{
+  "capture": "attacks/dos_udp/DoS-UDP_Flood.pcap",
+  "flows": 49075,
+  "packets": 49919,
+  "single_packet_percent": 99.7,
+  "zero_duration_percent": 99.7,
+  "tcp_flows": 99,
+  "udp_flows": 48976,
+  "first_window_utc": "2022-08-09T18:37:00+00:00",
+  "last_window_utc": "2022-08-09T18:37:15+00:00",
+  "window_span_seconds": 20,
+  "occupied_windows": 4,
+  "max_flows_per_window": 26292,
+  "max_packets_per_flow": 95,
+  "boundary_window_flows": 26358
+}
+{
+  "capture": "attacks/dos_udp/DoS-UDP_Flood1.pcap",
+  "flows": 49754,
+  "packets": 49979,
+  "single_packet_percent": 99.95,
+  "zero_duration_percent": 99.95,
+  "tcp_flows": 21,
+  "udp_flows": 49733,
+  "first_window_utc": "2022-08-10T13:19:30+00:00",
+  "last_window_utc": "2022-08-10T13:19:35+00:00",
+  "window_span_seconds": 10,
+  "occupied_windows": 2,
+  "max_flows_per_window": 25157,
+  "max_packets_per_flow": 63,
+  "boundary_window_flows": 49754
+}
+{
+  "capture": "attacks/recon_portscan/Recon-PortScan.pcap",
+  "flows": 19027,
+  "packets": 47871,
+  "single_packet_percent": 58.06,
+  "zero_duration_percent": 58.06,
+  "tcp_flows": 15496,
+  "udp_flows": 3531,
+  "first_window_utc": "2022-09-26T16:31:00+00:00",
+  "last_window_utc": "2022-09-26T16:54:10+00:00",
+  "window_span_seconds": 1395,
+  "occupied_windows": 91,
+  "max_flows_per_window": 1548,
+  "max_packets_per_flow": 457,
+  "boundary_window_flows": 1080
+}
+
+All flow consistency checks passed.

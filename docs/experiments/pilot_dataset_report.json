@@ -1,0 +1,104 @@
+{
+    "dataset": "CICIoT2023",
+    "sampling": "first_n_packets_per_capture",
+    "packet_limit": 50000,
+    "max_flows": 50000,
+    "window_seconds": 5,
+    "label_scope": "capture_scenario",
+    "captures": [
+        {
+            "source_capture": "benign/BenignTraffic.pcap",
+            "attack_type": "Benign",
+            "label": 0,
+            "source_size_bytes": 2048000100,
+            "processed_packets": 46224,
+            "skipped_packets": 3776,
+            "generated_flows": 9824
+        },
+        {
+            "source_capture": "benign/BenignTraffic1.pcap",
+            "attack_type": "Benign",
+            "label": 0,
+            "source_size_bytes": 2048002499,
+            "processed_packets": 47851,
+            "skipped_packets": 2149,
+            "generated_flows": 5184
+        },
+        {
+            "source_capture": "benign/BenignTraffic2.pcap",
+            "attack_type": "Benign",
+            "label": 0,
+            "source_size_bytes": 2048001991,
+            "processed_packets": 47754,
+            "skipped_packets": 2246,
+            "generated_flows": 5436
+        },
+        {
+            "source_capture": "benign/BenignTraffic3.pcap",
+            "attack_type": "Benign",
+            "label": 0,
+            "source_size_bytes": 853841091,
+            "processed_packets": 47772,
+            "skipped_packets": 2228,
+            "generated_flows": 4719
+        },
+        {
+            "source_capture": "attacks/dos_tcp/DoS-TCP_Flood.pcap",
+            "attack_type": "DoS-TCP_Flood",
+            "label": 1,
+            "source_size_bytes": 2048000008,
+            "processed_packets": 49875,
+            "skipped_packets": 125,
+            "generated_flows": 44398
+        },
+        {
+            "source_capture": "attacks/dos_tcp/DoS-TCP_Flood1.pcap",
+            "attack_type": "DoS-TCP_Flood",
+            "label": 1,
+            "source_size_bytes": 2048000068,
+            "processed_packets": 49967,
+            "skipped_packets": 33,
+            "generated_flows": 24793
+        },
+        {
+            "source_capture": "attacks/dos_udp/DoS-UDP_Flood.pcap",
+            "attack_type": "DoS-UDP_Flood",
+            "label": 1,
+            "source_size_bytes": 2048000059,
+            "processed_packets": 49919,
+            "skipped_packets": 81,
+            "generated_flows": 49075
+        },
+        {
+            "source_capture": "attacks/dos_udp/DoS-UDP_Flood1.pcap",
+            "attack_type": "DoS-UDP_Flood",
+            "label": 1,
+            "source_size_bytes": 2048000054,
+            "processed_packets": 49979,
+            "skipped_packets": 21,
+            "generated_flows": 49754
+        },
+        {
+            "source_capture": "attacks/recon_portscan/Recon-PortScan.pcap",
+            "attack_type": "Recon-PortScan",
+            "label": 1,
+            "source_size_bytes": 200950957,
+            "processed_packets": 47871,
+            "skipped_packets": 2129,
+            "generated_flows": 19027
+        }
+    ],
+    "total_flows": 212210,
+    "class_distribution": {
+        "0": 25163,
+        "1": 187047
+    },
+    "attack_distribution": {
+        "Benign": 25163,
+        "DoS-TCP_Flood": 69191,
+        "DoS-UDP_Flood": 98829,
+        "Recon-PortScan": 19027
+    },
+    "total_processed_packets": 437212,
+    "total_skipped_packets": 12788
+}
