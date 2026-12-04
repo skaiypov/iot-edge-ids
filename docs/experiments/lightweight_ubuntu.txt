@@ -1,0 +1,22 @@
+=== LIGHTWEIGHT INFERENCE ===
+Model nodes: 117
+Model size: 4663 bytes
+Records: 84702
+Prediction mismatches: 0
+Agreement: 100.000000%
+Accuracy: 99.898468%
+
+=== CONFUSION MATRIX ===
+TN: 10149
+FP: 6
+FN: 80
+TP: 74467
+
+=== PERFORMANCE ===
+Model loading: 0.000167 s
+Total processing: 0.933556 s
+Inference time: 0.427981 s
+Mean inference: 5.053 us
+Processing throughput: 90730.45 records/s
+
+Prediction equivalence test passed.

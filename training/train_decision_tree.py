@@ -237,9 +237,9 @@ def main():
         "training_seconds": training_time,
         "batch_inference_seconds": inference_time,
         "model_size_bytes": MODEL_PATH.stat().st_size,
-        "tree_depth": model.get_depth(),
-        "tree_nodes": model.tree_.node_count,
-        "tree_leaves": model.get_n_leaves(),
+        "tree_depth": int(model.get_depth()),
+        "tree_nodes": int(model.tree_.node_count),
+        "tree_leaves": int(model.get_n_leaves()),
         "metrics": metrics,
         "majority_baseline": baseline,
         "per_capture": per_capture,
@@ -256,8 +256,13 @@ def main():
         },
     }
 
-    with REPORT_PATH.open("w") as file:
-        json.dump(report, file, indent=4)
+    report_json = json.dumps(
+        report, indent=4, allow_nan=False
+    )
+
+    temporary_report = REPORT_PATH.with_suffix(".json.tmp")
+    temporary_report.write_text(report_json)
+    temporary_report.replace(REPORT_PATH)
 
     print("\n=== TRAINING REPORT ===")
     print(json.dumps(report, indent=4))

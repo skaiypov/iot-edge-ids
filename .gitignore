@@ -36,3 +36,6 @@ benchmarks/baseline.txt
 # OS
 .DS_Store
 Thumbs.db
+
+# Exported ML models
+/models/*.json

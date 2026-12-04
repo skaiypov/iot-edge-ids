@@ -35,9 +35,86 @@
         "random_state": 42,
         "splitter": "best"
     },
-    "training_seconds": 0.11015562100010357,
-    "batch_inference_seconds": 0.004278008000255795,
+    "training_seconds": 0.1057231929999034,
+    "batch_inference_seconds": 0.004235490999690228,
     "model_size_bytes": 11031,
     "tree_depth": 8,
     "tree_nodes": 117,
-    "tree_leaves": 
+    "tree_leaves": 59,
+    "metrics": {
+        "accuracy": 0.9989846756865245,
+        "balanced_accuracy": 0.9991680047833573,
+        "precision": 0.9999194338887919,
+        "recall": 0.998926851516493,
+        "f1_score": 0.9994228962555362,
+        "false_positive_rate": 0.0005908419497784342,
+        "confusion_matrix": {
+            "TN": 10149,
+            "FP": 6,
+            "FN": 80,
+            "TP": 74467
+        }
+    },
+    "majority_baseline": {
+        "accuracy": 0.8801090883332152,
+        "balanced_accuracy": 0.5,
+        "precision": 0.8801090883332152,
+        "recall": 1.0,
+        "f1_score": 0.9362319386620952,
+        "false_positive_rate": 1.0,
+        "confusion_matrix": {
+            "TN": 0,
+            "FP": 10155,
+            "FN": 0,
+            "TP": 74547
+        }
+    },
+    "per_capture": {
+        "attacks/dos_tcp/DoS-TCP_Flood1.pcap": {
+            "records": 24793,
+            "correct": 24758,
+            "accuracy": 0.9985883112168757,
+            "predicted_attack_rate": 0.9985883112168757
+        },
+        "attacks/dos_udp/DoS-UDP_Flood1.pcap": {
+            "records": 49754,
+            "correct": 49709,
+            "accuracy": 0.9990955501065241,
+            "predicted_attack_rate": 0.9990955501065241
+        },
+        "benign/BenignTraffic2.pcap": {
+            "records": 5436,
+            "correct": 5430,
+            "accuracy": 0.9988962472406181,
+            "predicted_attack_rate": 0.0011037527593818985
+        },
+        "benign/BenignTraffic3.pcap": {
+            "records": 4719,
+            "correct": 4719,
+            "accuracy": 1.0,
+            "predicted_attack_rate": 0.0
+        }
+    },
+    "feature_importance": {
+        "protocol": 0.05918969850037929,
+        "duration_ms": 0.0003085863364794637,
+        "total_packets": 0.0,
+        "forward_packets": 1.3596986947057429e-05,
+        "backward_packets": 5.427204660372317e-06,
+        "total_bytes": 2.201446671699558e-05,
+        "forward_bytes": 2.024409180177317e-05,
+        "backward_bytes": 1.0617861590817304e-05,
+        "mean_packet_size": 1.7186722438785736e-05,
+        "min_packet_size": 0.00011508873280523783,
+        "max_packet_size": 0.9203437760306076,
+        "syn_count": 0.0,
+        "ack_count": 0.016247403078796466,
+        "fin_count": 0.0,
+        "rst_count": 0.0037063599867762564
+    },
+    "versions": {
+        "numpy": "1.26.4",
+        "scikit_learn": "1.6.1",
+        "joblib": "1.4.2"
+    }
+}
