@@ -1,0 +1,2304 @@
+{
+  "scope": "development only; V2 frozen baseline; B flow features; no final selection",
+  "features": [
+    "protocol",
+    "duration_ms",
+    "total_packets",
+    "forward_packets",
+    "backward_packets",
+    "total_bytes",
+    "forward_bytes",
+    "backward_bytes",
+    "mean_packet_size",
+    "min_packet_size",
+    "max_packet_size",
+    "syn_count",
+    "ack_count",
+    "fin_count",
+    "rst_count",
+    "flow_packets_per_window_second",
+    "flow_bytes_per_window_second",
+    "mean_interarrival_ms",
+    "packet_size_std",
+    "forward_packet_ratio",
+    "syn_ratio",
+    "ack_ratio",
+    "rst_ratio"
+  ],
+  "protocol_encoding": {
+    "TCP": 6,
+    "UDP": 17
+  },
+  "seed": 42,
+  "versions": {
+    "numpy": "1.26.4",
+    "pandas": "3.0.6",
+    "sklearn": "1.6.1",
+    "lightgbm": "4.6.0"
+  },
+  "input_sha256": {
+    "data/processed/ciciot2023/v2_dataset/report.json": "2f2d7e3bccb4dee382d828d7f3f265820dd41bfdce8e5f2a9351c65e1869336a",
+    "data/processed/ciciot2023/v2_dataset/train.csv": "d99c008ef62bd9ee0e62c776d6d33001116a715567b91d4a192d62ac3e44f77d",
+    "data/processed/ciciot2023/v2_dataset/validation.csv": "fbd11d4109f3b38cb0fcadc8460bbf7750b4f81632156b851f08bc0637a9e60b",
+    "data/processed/iot23/v2_dataset/external.csv": "5233e3ab4d3a8c98fc4ed98000e2095810a402c62291e3db3b6f7badf0ee1dc1",
+    "data/processed/iot23/v2_dataset/report.json": "55be6872361d020689cd74c93fa258eaf74289e9cde4a7c5dfde383790636d56",
+    "data/processed/iot23/v3_development_features/report.json": "aa82eb80a4c1a90de5cecbfae7ead208695652f568ccfcfd78d895ec1ebac7af",
+    "data/processed/iot23/v3_development_features/train.csv": "84d09fc1da9aaaab185058e69858eb1c04c514f157a5af32681e0cdf0496c70a",
+    "data/processed/iot23/v3_development_features/validation.csv": "ba9e6a7ace0910829968b8bbb7b17bea3fb94a0f558c58c06fb72ee64a776e4c",
+    "docs/experiments/iot23_v3_split.json": "d30b2d998cf794d54fb52b5e9fe5942d60462ad61a1f4eabccb01db596e98715",
+    "docs/experiments/v2_evaluation_manifest.json": "18de753c073b265bf34386d92621e9d6ff633013a25ef2d43c1dcde17ed0f8fa"
+  },
+  "counts": {
+    "train": [
+      {
+        "domain": "CICIoT2023",
+        "group": "benign",
+        "label": 0,
+        "rows": 1511
+      },
+      {
+        "domain": "CICIoT2023",
+        "group": "dos_tcp",
+        "label": 1,
+        "rows": 828358
+      },
+      {
+        "domain": "CICIoT2023",
+        "group": "dos_udp",
+        "label": 1,
+        "rows": 1208375
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-Honeypot-Capture-4-1",
+        "label": 0,
+        "rows": 4550
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-Honeypot-Capture-5-1",
+        "label": 0,
+        "rows": 3890
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-Honeypot-Capture-7-1/Somfy-01",
+        "label": 0,
+        "rows": 751
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-1-1",
+        "label": 0,
+        "rows": 23240
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-1-1",
+        "label": 1,
+        "rows": 31192
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-20-1",
+        "label": 0,
+        "rows": 3497
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-20-1",
+        "label": 1,
+        "rows": 16573
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-3-1",
+        "label": 0,
+        "rows": 4425
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-3-1",
+        "label": 1,
+        "rows": 183910
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-33-1",
+        "label": 0,
+        "rows": 10084
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-33-1",
+        "label": 1,
+        "rows": 389076
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-34-1",
+        "label": 0,
+        "rows": 2130
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-34-1",
+        "label": 1,
+        "rows": 10514
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-8-1",
+        "label": 0,
+        "rows": 2178
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-8-1",
+        "label": 1,
+        "rows": 9131
+      }
+    ],
+    "validation": [
+      {
+        "domain": "CICIoT2023",
+        "group": "benign",
+        "label": 0,
+        "rows": 680
+      },
+      {
+        "domain": "CICIoT2023",
+        "group": "dos_tcp",
+        "label": 1,
+        "rows": 109508
+      },
+      {
+        "domain": "CICIoT2023",
+        "group": "dos_udp",
+        "label": 1,
+        "rows": 700840
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-21-1",
+        "label": 0,
+        "rows": 3989
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-21-1",
+        "label": 1,
+        "rows": 16555
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-42-1",
+        "label": 0,
+        "rows": 5439
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-42-1",
+        "label": 1,
+        "rows": 1
+      }
+    ]
+  },
+  "weight_totals": {
+    "class_balanced": [
+      {
+        "domain": "CICIoT2023",
+        "group": "benign",
+        "label": 0,
+        "weight": 36708.482073023326
+      },
+      {
+        "domain": "CICIoT2023",
+        "group": "dos_tcp",
+        "label": 1,
+        "weight": 422882.3735856584
+      },
+      {
+        "domain": "CICIoT2023",
+        "group": "dos_udp",
+        "label": 1,
+        "weight": 616883.627829477
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-Honeypot-Capture-4-1",
+        "label": 0,
+        "weight": 110538.4470100967
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-Honeypot-Capture-5-1",
+        "label": 0,
+        "weight": 94504.29865258817
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-Honeypot-Capture-7-1/Somfy-01",
+        "label": 0,
+        "weight": 18244.917297710468
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-1-1",
+        "label": 0,
+        "weight": 564596.3754977247
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-1-1",
+        "label": 1,
+        "weight": 15923.72741843968
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-20-1",
+        "label": 0,
+        "weight": 84956.69213061719
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-20-1",
+        "label": 1,
+        "weight": 8460.628831296512
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-3-1",
+        "label": 0,
+        "weight": 107501.67648784131
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-3-1",
+        "label": 1,
+        "weight": 93887.30153645939
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-33-1",
+        "label": 0,
+        "weight": 244982.35157138796
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-33-1",
+        "label": 1,
+        "weight": 198625.93514544872
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-34-1",
+        "label": 0,
+        "weight": 51746.56969923208
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-34-1",
+        "label": 1,
+        "weight": 5367.468263576391
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-8-1",
+        "label": 0,
+        "weight": 52912.68957977816
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-8-1",
+        "label": 1,
+        "weight": 4661.437389643906
+      }
+    ],
+    "domain_class_scenario_balanced": [
+      {
+        "domain": "CICIoT2023",
+        "group": "benign",
+        "label": 0,
+        "weight": 683346.25
+      },
+      {
+        "domain": "CICIoT2023",
+        "group": "dos_tcp",
+        "label": 1,
+        "weight": 341673.125
+      },
+      {
+        "domain": "CICIoT2023",
+        "group": "dos_udp",
+        "label": 1,
+        "weight": 341673.125
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-Honeypot-Capture-4-1",
+        "label": 0,
+        "weight": 75927.36111111111
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-Honeypot-Capture-5-1",
+        "label": 0,
+        "weight": 75927.36111111111
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-Honeypot-Capture-7-1/Somfy-01",
+        "label": 0,
+        "weight": 75927.36111111111
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-1-1",
+        "label": 0,
+        "weight": 75927.36111111111
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-1-1",
+        "label": 1,
+        "weight": 113891.04166666666
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-20-1",
+        "label": 0,
+        "weight": 75927.36111111112
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-20-1",
+        "label": 1,
+        "weight": 113891.04166666666
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-3-1",
+        "label": 0,
+        "weight": 75927.36111111111
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-3-1",
+        "label": 1,
+        "weight": 113891.04166666666
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-33-1",
+        "label": 0,
+        "weight": 75927.36111111111
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-33-1",
+        "label": 1,
+        "weight": 113891.04166666666
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-34-1",
+        "label": 0,
+        "weight": 75927.36111111111
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-34-1",
+        "label": 1,
+        "weight": 113891.04166666666
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-8-1",
+        "label": 0,
+        "weight": 75927.36111111111
+      },
+      {
+        "domain": "IoT-23",
+        "group": "CTU-IoT-Malware-Capture-8-1",
+        "label": 1,
+        "weight": 113891.04166666667
+      }
+    ]
+  },
+  "results": [
+    {
+      "model": "always_attack",
+      "variant": "dummy",
+      "overall": {
+        "tn": 0,
+        "fp": 10108,
+        "fn": 0,
+        "tp": 826904,
+        "rows": 837012,
+        "fpr": 1.0,
+        "recall": 1.0,
+        "balanced_accuracy": 0.5,
+        "precision": 0.9879237095764457,
+        "f1": 0.9939251741073468
+      },
+      "by_domain": {
+        "CICIoT2023": {
+          "tn": 0,
+          "fp": 680,
+          "fn": 0,
+          "tp": 810348,
+          "rows": 811028,
+          "fpr": 1.0,
+          "recall": 1.0,
+          "balanced_accuracy": 0.5,
+          "precision": 0.9991615579240174,
+          "f1": 0.9995806031420226
+        },
+        "IoT-23": {
+          "tn": 0,
+          "fp": 9428,
+          "fn": 0,
+          "tp": 16556,
+          "rows": 25984,
+          "fpr": 1.0,
+          "recall": 1.0,
+          "balanced_accuracy": 0.5,
+          "precision": 0.6371613300492611,
+          "f1": 0.7783732957216737
+        }
+      },
+      "by_group": [
+        {
+          "domain": "CICIoT2023",
+          "group": "benign",
+          "tn": 0,
+          "fp": 680,
+          "fn": 0,
+          "tp": 0,
+          "rows": 680,
+          "fpr": 1.0,
+          "recall": null,
+          "balanced_accuracy": null,
+          "precision": 0.0,
+          "f1": 0.0
+        },
+        {
+          "domain": "CICIoT2023",
+          "group": "dos_tcp",
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "tp": 109508,
+          "rows": 109508,
+          "fpr": null,
+          "recall": 1.0,
+          "balanced_accuracy": null,
+          "precision": 1.0,
+          "f1": 1.0
+        },
+        {
+          "domain": "CICIoT2023",
+          "group": "dos_udp",
+          "tn": 0,
+          "fp": 0,
+          "fn": 0,
+          "tp": 700840,
+          "rows": 700840,
+          "fpr": null,
+          "recall": 1.0,
+          "balanced_accuracy": null,
+          "precision": 1.0,
+          "f1": 1.0
+        },
+        {
+          "domain": "IoT-23",
+          "group": "CTU-IoT-Malware-Capture-21-1",
+          "tn": 0,
+          "fp": 3989,
+          "fn": 0,
+          "tp": 16555,
+          "rows": 20544,
+          "fpr": 1.0,
+          "recall": 1.0,
+          "balanced_accuracy": 0.5,
+          "precision": 0.8058313862928349,
+          "f1": 0.8924768861694385
+        },
+        {
+          "domain": "IoT-23",
+          "group": "CTU-IoT-Malware-Capture-42-1",
+          "tn": 0,
+          "fp": 5439,
+          "fn": 0,
+          "tp": 1,
+          "rows": 5440,
+          "fpr": 1.0,
+          "recall": 1.0,
+          "balanced_accuracy": 0.5,
+          "precision": 0.0001838235294117647,
+          "f1": 0.0003675794890645102
+        }
+      ],
+      "iot23_interval_only": {
+        "tn": 0,
+        "fp": 7283,
+        "fn": 0,
+        "tp": 16550,
+        "rows": 23833,
+        "fpr": 1.0,
+        "recall": 1.0,
+        "balanced_accuracy": 0.5,
+        "precision": 0.6944153065077834,
+        "f1": 0.8196518336923954
+      },
+      "mean_domain_balanced_accuracy": 0.5
+    },
+    {
+      "model": "decision_tree",
+      "variant": "frozen_v2",
+      "model_bytes": 8265,
+      "prediction_seconds": 0.02170037599898933,
+      "model_sha256": "5e53b16c2d4913550b38ba74cb21cacce5075ee073273aafd04cb0f09596f705",
+      "overall": {
+        "tn": 9711,
+        "fp": 397,
+        "fn": 18467,
+        "tp": 808437,
+        "rows": 837012,
+        "fpr": 0.039275821131776856,
+        "recall": 0.9776672987432641,
+        "balanced_accuracy": 0.9691957388057436,
+        "precision": 0.9995091699903812,
+        "f1": 0.9884675907755398
+      },
+      "by_domain": {
+        "CICIoT2023": {
+          "tn": 673,
+          "fp": 7,
+          "fn": 1923,
+          "tp": 808425,
+          "rows": 811028,
+          "fpr": 0.010294117647058787,
+          "recall": 0.9976269454604688,
+          "balanced_accuracy": 0.9936664139067051,
+          "precision": 0.9999913412630871,
+          "f1": 0.9988077441035842
+        },
+        "IoT-23": {
+          "tn": 9038,
+          "fp": 390,
+          "fn": 16544,
+          "tp": 12,
+          "rows": 25984,
+          "fpr": 0.04136614340263045,
+          "recall": 0.000724812756704518,
+          "balanced_accuracy": 0.47967933467703705,
+          "precision": 0.029850746268656716,
+          "f1": 0.001415261233636042
+        }
+      },
+      "by_group": [
+        {
+          "domain": "CICIoT2023",
+          "group": "benign",
+          "tn": 673,
+          "fp": 7,
+          "fn": 0,
+          "tp": 0,
+          "rows": 680,
+          "fpr": 0.010294117647058787,
+          "recall": null,
+          "balanced_accuracy": null,
+          "precision": 0.0,
+          "f1": 0.0
+        },
+        {
+          "domain": "CICIoT2023",
+          "group": "dos_tcp",
+          "tn": 0,
+          "fp": 0,
+          "fn": 1052,
+          "tp": 108456,
+          "rows": 109508,
+          "fpr": null,
+          "recall": 0.9903933959162801,
+          "balanced_accuracy": null,
+          "precision": 1.0,
+          "f1": 0.9951735148923675
+        },
+        {
+          "domain": "CICIoT2023",
+          "group": "dos_udp",
+          "tn": 0,
+          "fp": 0,
+          "fn": 871,
+          "tp": 699969,
+          "rows": 700840,
+          "fpr": null,
+          "recall": 0.9987572056389475,
+          "balanced_accuracy": null,
+          "precision": 1.0,
+          "f1": 0.9993782164449257
+        },
+        {
+          "domain": "IoT-23",
+          "group": "CTU-IoT-Malware-Capture-21-1",
+          "tn": 3987,
+          "fp": 2,
+          "fn": 16543,
+          "tp": 12,
+          "rows": 20544,
+          "fpr": 0.0005013787916771095,
+          "recall": 0.0007248565388100272,
+          "balanced_accuracy": 0.5001117388735664,
+          "precision": 0.8571428571428571,
+          "f1": 0.0014484881405033496
+        },
+        {
+          "domain": "IoT-23",
+          "group": "CTU-IoT-Malware-Capture-42-1",
+          "tn": 5051,
+          "fp": 388,
+          "fn": 1,
+          "tp": 0,
+          "rows": 5440,
+          "fpr": 0.07133664276521423,
+          "recall": 0.0,
+          "balanced_accuracy": 0.4643316786173929,
+          "precision": 0.0,
+          "f1": 0.0
+        }
+      ],
+      "iot23_interval_only": {
+        "tn": 6900,
+        "fp": 383,
+        "fn": 16538,
+        "tp": 12,
+        "rows": 23833,
+        "fpr": 0.052588219140464076,
+        "recall": 0.0007250755287009063,
+        "balanced_accuracy": 0.47406842819411843,
+        "precision": 0.030379746835443037,
+        "f1": 0.001416347005016229
+      },
+      "mean_domain_balanced_accuracy": 0.7366728742918711
+    },
+    {
+      "model": "lightgbm",
+      "variant": "frozen_v2",
+      "model_bytes": 225238,
+      "prediction_seconds": 0.43020461199921556,
+      "model_sha256": "10b02c971d2597143aa9d238267468d3d443e6e92c7b6bfb8cc1e665df402fbb",
+      "overall": {
+        "tn": 9838,
+        "fp": 270,
+        "fn": 18311,
+        "tp": 808593,
+        "rows": 837012,
+        "fpr": 0.026711515631183236,
+        "recall": 0.9778559542582936,
+        "balanced_accuracy": 0.9755722193135552,
+        "precision": 0.9996661981077142,
+        "f1": 0.9886408027549156
+      },
+      "by_domain": {
+        "CICIoT2023": {
+          "tn": 678,
+          "fp": 2,
+          "fn": 1779,
+          "tp": 808569,
+          "rows": 811028,
+          "fpr": 0.002941176470588225,
+          "recall": 0.9978046468924462,
+          "balanced_accuracy": 0.997431735210929,
+          "precision": 0.9999975265004557,
+          "f1": 0.998899883193662
+        },
+        "IoT-23": {
+          "tn": 9160,
+          "fp": 268,
+          "fn": 16532,
+          "tp": 24,
+          "rows": 25984,
+          "fpr": 0.028425965210012727,
+          "recall": 0.001449625513409036,
+          "balanced_accuracy": 0.48651183015169813,
+          "precision": 0.0821917808219178,
+          "f1": 0.002849002849002849
+        }
+      },
+      "by_group": [
+        {
+          "domain": "CICIoT2023",
+          "group": "benign",
+          "tn": 678,
+          "fp": 2,
+          "fn": 0,
+          "tp": 0,
+          "rows": 680,
+          "fpr": 0.002941176470588225,
+          "recall": null,
+          "balanced_accuracy": null,
+          "precision": 0.0,
+          "f1": 0.0
+        },
+        {
+          "domain": "CICIoT2023",
+          "group": "dos_tcp",
+          "tn": 0,
+          "fp": 0,
+          "fn": 976,
+          "tp": 108532,
+          "rows": 109508,
+          "fpr": null,
+          "recall": 0.9910874091390584,
+          "balanced_accuracy": null,
+          "precision": 1.0,
+          "f1": 0.9955237571087874
+        },
+        {
+          "domain": "CICIoT2023",
+          "group": "dos_udp",
+          "tn": 0,
+          "fp": 0,
+          "fn": 803,
+          "tp": 700037,
+          "rows": 700840,
+          "fpr": null,
+          "recall": 0.9988542320643798,
+          "balanced_accuracy": null,
+          "precision": 1.0,
+          "f1": 0.9994267876480234
+        },
+        {
+          "domain": "IoT-23",
+          "group": "CTU-IoT-Malware-Capture-21-1",
+          "tn": 3988,
+          "fp": 1,
+          "fn": 16531,
+          "tp": 24,
+          "rows": 20544,
+          "fpr": 0.0002506893958386103,
+          "recall": 0.0014497130776200543,
+          "balanced_accuracy": 0.5005995118408907,
+          "precision": 0.96,
+          "f1": 0.0028950542822677927
+        },
+        {
+          "domain": "IoT-23",
+          "group": "CTU-IoT-Malware-Capture-42-1",
+          "tn": 5172,
+          "fp": 267,
+          "fn": 1,
+          "tp": 0,
+          "rows": 5440,
+          "fpr": 0.049089906232763325,
+          "recall": 0.0,
+          "balanced_accuracy": 0.47545504688361834,
+          "precision": 0.0,
+          "f1": 0.0
+        }
+      ],
+      "iot23_interval_only": {
+        "tn": 7015,
+        "fp": 268,
+        "fn": 16526,
+        "tp": 24,
+        "rows": 23833,
+        "fpr": 0.036798022792805196,
+        "recall": 0.0014501510574018127,
+        "balanced_accuracy": 0.4823260641322983,
+        "precision": 0.0821917808219178,
+        "f1": 0.0028500178126113287
+      },
+      "mean_domain_balanced_accuracy": 0.7419717826813136
+    },
+    {
+      "model": "logistic_regression",
+      "variant": "frozen_v2",
+      "model_bytes": 2513,
+      "prediction_seconds": 0.1093872769997688,
+      "model_sha256": "a11e26ae2590d0e5b3f21d0f0f8535d49ca7bc8ef57c2dbbf25acd89b70bc282",
+      "overall": {
+        "tn": 6916,
+        "fp": 3192,
+        "fn": 164615,
+        "tp": 662289,
+        "rows": 837012,
+        "fpr": 0.3157894736842105,
+        "recall": 0.8009261050859592,
+        "balanced_accuracy": 0.7425683157008743,
+        "precision": 0.995203469370275,
+        "f1": 0.88755783527709
+      },
+      "by_domain": {
+        "CICIoT2023": {
+          "tn": 624,
+          "fp": 56,
+          "fn": 148060,
+          "tp": 662288,
+          "rows": 811028,
+          "fpr": 0.08235294117647063,
+          "recall": 0.8172883748710431,
+          "balanced_accuracy": 0.8674677168472862,
+          "precision": 0.9999154517894024,
+          "f1": 0.8994249985740399
+        },
+        "IoT-23": {
+          "tn": 6292,
+          "fp": 3136,
+          "fn": 16555,
+          "tp": 1,
+          "rows": 25984,
+          "fpr": 0.33262621977089524,
+          "recall": 6.040106305870983e-05,
+          "balanced_accuracy": 0.33371709064608174,
+          "precision": 0.000318775900541919,
+          "f1": 0.00010155892956888235
+        }
+      },
+      "by_group": [
+        {
+          "domain": "CICIoT2023",
+          "group": "benign",
+          "tn": 624,
+          "fp": 56,
+          "fn": 0,
+          "tp": 0,
+          "rows": 680,
+          "fpr": 0.08235294117647063,
+          "recall": null,
+          "balanced_accuracy": null,
+          "precision": 0.0,
+          "f1": 0.0
+        },
+        {
+          "domain": "CICIoT2023",
+          "group": "dos_tcp",
+          "tn": 0,
+          "fp": 0,
+          "fn": 780,
+          "tp": 108728,
+          "rows": 109508,
+          "fpr": null,
+          "recall": 0.9928772327135917,
+          "balanced_accuracy": null,
+          "precision": 1.0,
+          "f1": 0.9964258875712532
+        },
+        {
+          "domain": "CICIoT2023",
+          "group": "dos_udp",
+          "tn": 0,
+          "fp": 0,
+          "fn": 147280,
+          "tp": 553560,
+          "rows": 700840,
+          "fpr": null,
+          "recall": 0.7898521773871354,
+          "balanced_accuracy": null,
+          "precision": 1.0,
+          "f1": 0.8825892857142857
+        },
+        {
+          "domain": "IoT-23",
+          "group": "CTU-IoT-Malware-Capture-21-1",
+          "tn": 1625,
+          "fp": 2364,
+          "fn": 16554,
+          "tp": 1,
+          "rows": 20544,
+          "fpr": 0.5926297317623465,
+          "recall": 6.040471156750227e-05,
+          "balanced_accuracy": 0.20371533647461051,
+          "precision": 0.00042283298097251583,
+          "f1": 0.00010570824524312896
+        },
+        {
+          "domain": "IoT-23",
+          "group": "CTU-IoT-Malware-Capture-42-1",
+          "tn": 4667,
+          "fp": 772,
+          "fn": 1,
+          "tp": 0,
+          "rows": 5440,
+          "fpr": 0.14193785622357047,
+          "recall": 0.0,
+          "balanced_accuracy": 0.42903107188821477,
+          "precision": 0.0,
+          "f1": 0.0
+        }
+      ],
+      "iot23_interval_only": {
+        "tn": 5840,
+        "fp": 1443,
+        "fn": 16549,
+        "tp": 1,
+        "rows": 23833,
+        "fpr": 0.19813263764932032,
+        "recall": 6.042296072507553e-05,
+        "balanced_accuracy": 0.40096389265570237,
+        "precision": 0.0006925207756232687,
+        "f1": 0.00011114816049794375
+      },
+      "mean_domain_balanced_accuracy": 0.600592403746684
+    },
+    {
+      "model": "random_forest",
+      "variant": "frozen_v2",
+      "model_bytes": 148809,
+      "prediction_seconds": 0.24326144400038174,
+      "model_sha256": "7e4ad37f34d89d21b5ea715cf1671a0f865d450ef6bb9a2a562a123459779a7f",
+      "overall": {
+        "tn": 10092,
+        "fp": 16,
+        "fn": 18576,
+        "tp": 808328,
+        "rows": 837012,
+        "fpr": 0.001582904629995996,
+        "recall": 0.9775354817487882,
+        "balanced_accuracy": 0.9879762885593961,
+        "precision": 0.9999802064467603,
+        "f1": 0.988630470729822
+      },
+      "by_domain": {
+        "CICIoT2023": {
+          "tn": 677,
+          "fp": 3,
+          "fn": 2068,
+          "tp": 808280,
+          "rows": 811028,
+          "fpr": 0.004411764705882337,
+          "recall": 0.9974480099907694,
+          "balanced_accuracy": 0.9965181226424435,
+          "precision": 0.9999962884286815,
+          "f1": 0.9987205237018196
+        },
+        "IoT-23": {
+          "tn": 9415,
+          "fp": 13,
+          "fn": 16508,
+          "tp": 48,
+          "rows": 25984,
+          "fpr": 0.001378871446754304,
+          "recall": 0.002899251026818072,
+          "balanced_accuracy": 0.5007601897900319,
+          "precision": 0.7868852459016393,
+          "f1": 0.0057772161039898896
+        }
+      },
+      "by_group": [
+        {
+          "domain": "CICIoT2023",
+          "group": "benign",
+          "tn": 677,
+          "fp": 3,
+          "fn": 0,
+          "tp": 0,
+          "rows": 680,
+          "fpr": 0.004411764705882337,
+          "recall": null,
+          "balanced_accuracy": null,
+          "precision": 0.0,
+          "f1": 0.0
+        },
+        {
+          "domain": "CICIoT2023",
+          "group": "dos_tcp",
+          "tn": 0,
+          "fp": 0,
+          "fn": 1144,
+          "tp": 108364,
+          "rows": 109508,
+          "fpr": null,
+          "recall": 0.9895532746466011,
+          "balanced_accuracy": null,
+          "precision": 1.0,
+          "f1": 0.9947492105456415
+        },
+        {
+          "domain": "CICIoT2023",
+          "group": "dos_udp",
+          "tn": 0,
+          "fp": 0,
+          "fn": 924,
+          "tp": 699916,
+          "rows": 700840,
+          "fpr": null,
+          "recall": 0.9986815821014782,
+          "balanced_accuracy": null,
+          "precision": 1.0,
+          "f1": 0.9993403562076478
+        },
+        {
+          "domain": "IoT-23",
+          "group": "CTU-IoT-Malware-Capture-21-1",
+          "tn": 3989,
+          "fp": 0,
+          "fn": 16507,
+          "tp": 48,
+          "rows": 20544,
+          "fpr": 0.0,
+          "recall": 0.0028994261552401086,
+          "balanced_accuracy": 0.5014497130776201,
+          "precision": 1.0,
+          "f1": 0.005782087574534723
+        },
+        {
+          "domain": "IoT-23",
+          "group": "CTU-IoT-Malware-Capture-42-1",
+          "tn": 5426,
+          "fp": 13,
+          "fn": 1,
+          "tp": 0,
+          "rows": 5440,
+          "fpr": 0.002390145247288089,
+          "recall": 0.0,
+          "balanced_accuracy": 0.49880492737635596,
+          "precision": 0.0,
+          "f1": 0.0
+        }
+      ],
+      "iot23_interval_only": {
+        "tn": 7270,
+        "fp": 13,
+        "fn": 16502,
+        "tp": 48,
+        "rows": 23833,
+        "fpr": 0.0017849787175614473,
+        "recall": 0.0029003021148036254,
+        "balanced_accuracy": 0.500557661698621,
+        "precision": 0.7868852459016393,
+        "f1": 0.0057793028715911144
+      },
+      "mean_domain_balanced_accuracy": 0.7486391562162378
+    },
+    {
+      "model": "decision_tree",
+      "variant": "class_balanced",
+      "fit_seconds": 2.7581029659995693,
+      "prediction_seconds": 0.01883001700116438,
+      "model_bytes": 15961,
+      "model_path": "models/decision_tree_B_class_balanced.joblib",
+      "model_sha256": "90ec228de984f9efc670f4d7110e2df07b3027be9b1b4ba6fb6e7d4d0539df01",
+      "warnings": [],
+      "parameters": {
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 8,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 20,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "random_state": 42,
+        "splitter": "best"
+      },
+      "overall": {
+        "tn": 7550,
+        "fp": 2558,
+        "fn": 14315,
+        "tp": 812589,
+        "rows": 837012,
+        "fpr": 0.2530668777206173,
+        "recall": 0.9826884378355891,
+        "balanced_accuracy": 0.8648107800574859,
+        "precision": 0.996861915703548,
+        "f1": 0.9897244360863335
+      },
+      "by_domain": {
+        "CICIoT2023": {
+          "tn": 660,
+          "fp": 20,
+          "fn": 2053,
+          "tp": 808295,
+          "rows": 811028,
+          "fpr": 0.02941176470588236,
+          "recall": 0.9974665205566003,
+          "balanced_accuracy": 0.984027377925359,
+          "precision": 0.9999752571707812,
+          "f1": 0.9987193134086588
+        },
+        "IoT-23": {
+          "tn": 6890,
+          "fp": 2538,
+          "fn": 12262,
+          "tp": 4294,
+          "rows": 25984,
+          "fpr": 0.26919813322019515,
+          "recall": 0.2593621647741,
+          "balanced_accuracy": 0.49508201577695243,
+          "precision": 0.6285128805620609,
+          "f1": 0.3671968530870532
+        }
+      },
+      "by_group": [
+        {
+          "domain": "CICIoT2023",
+          "group": "benign",
+          "tn": 660,
+          "fp": 20,
+          "fn": 0,
+          "tp": 0,
+          "rows": 680,
+          "fpr": 0.02941176470588236,
+          "recall": null,
+          "balanced_accuracy": null,
+          "precision": 0.0,
+          "f1": 0.0
+        },
+        {
+          "domain": "CICIoT2023",
+          "group": "dos_tcp",
+          "tn": 0,
+          "fp": 0,
+          "fn": 1144,
+          "tp": 108364,
+          "rows": 109508,
+          "fpr": null,
+          "recall": 0.9895532746466011,
+          "balanced_accuracy": null,
+          "precision": 1.0,
+          "f1": 0.9947492105456415
+        },
+        {
+          "domain": "CICIoT2023",
+          "group": "dos_udp",
+          "tn": 0,
+          "fp": 0,
+          "fn": 909,
+          "tp": 699931,
+          "rows": 700840,
+          "fpr": null,
+          "recall": 0.9987029849894412,
+          "balanced_accuracy": null,
+          "precision": 1.0,
+          "f1": 0.9993510716598216
+        },
+        {
+          "domain": "IoT-23",
+          "group": "CTU-IoT-Malware-Capture-21-1",
+          "tn": 3988,
+          "fp": 1,
+          "fn": 12262,
+          "tp": 4293,
+          "rows": 20544,
+          "fpr": 0.0002506893958386103,
+          "recall": 0.2593174267592872,
+          "balanced_accuracy": 0.6295333686817243,
+          "precision": 0.9997671169073126,
+          "f1": 0.41181831262890306
+        },
+        {
+          "domain": "IoT-23",
+          "group": "CTU-IoT-Malware-Capture-42-1",
+          "tn": 2902,
+          "fp": 2537,
+          "fn": 0,
+          "tp": 1,
+          "rows": 5440,
+          "fpr": 0.46644603787460925,
+          "recall": 1.0,
+          "balanced_accuracy": 0.7667769810626954,
+          "precision": 0.0003940110323089047,
+          "f1": 0.0007877116975187081
+        }
+      ],
+      "iot23_interval_only": {
+        "tn": 5197,
+        "fp": 2086,
+        "fn": 12262,
+        "tp": 4288,
+        "rows": 23833,
+        "fpr": 0.28642043114101334,
+        "recall": 0.2590936555891239,
+        "balanced_accuracy": 0.4863366122240553,
+        "precision": 0.6727329777219956,
+        "f1": 0.37410574070842784
+      },
+      "mean_domain_balanced_accuracy": 0.7395546968511557
+    },
+    {
+      "model": "logistic_regression",
+      "variant": "class_balanced",
+      "fit_seconds": 25.197679246000916,
+      "prediction_seconds": 0.12339051900016784,
+      "model_bytes": 2513,
+      "model_path": "models/logistic_regression_B_class_balanced.joblib",
+      "model_sha256": "a3783606e449f35fa053d167fbe89d0982979ce556286b3f8e06c3545b815f4a",
+      "warnings": [
+        "lbfgs failed to converge (status=1):\nSTOP: TOTAL NO. of ITERATIONS REACHED LIMIT.\n\nIncrease the number of iterations (max_iter) or scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html\nPlease also refer to the documentation for alternative solver options:\n    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+      ],
+      "parameters": {
+        "scaler": "weighted StandardScaler",
+        "classifier": {
+          "C": 1.0,
+          "class_weight": null,
+          "dual": false,
+          "fit_intercept": true,
+          "intercept_scaling": 1,
+          "l1_ratio": null,
+          "max_iter": 200,
+          "multi_class": "deprecated",
+          "n_jobs": null,
+          "penalty": "l2",
+          "random_state": 42,
+          "solver": "lbfgs",
+          "tol": 0.0001,
+          "verbose": 0,
+          "warm_start": false
+        }
+      },
+      "overall": {
+        "tn": 9189,
+        "fp": 919,
+        "fn": 540673,
+        "tp": 286231,
+        "rows": 837012,
+        "fpr": 0.09091808468539775,
+        "recall": 0.3461477995027234,
+        "balanced_accuracy": 0.6276148574086629,
+        "precision": 0.9967995820999478,
+        "f1": 0.5138548041656867
+      },
+      "by_domain": {
+        "CICIoT2023": {
+          "tn": 405,
+          "fp": 275,
+          "fn": 524151,
+          "tp": 286197,
+          "rows": 811028,
+          "fpr": 0.40441176470588236,
+          "recall": 0.353177893941862,
+          "balanced_accuracy": 0.47438306461798985,
+          "precision": 0.9990400457985422,
+          "f1": 0.5218668514432633
+        },
+        "IoT-23": {
+          "tn": 8784,
+          "fp": 644,
+          "fn": 16522,
+          "tp": 34,
+          "rows": 25984,
+          "fpr": 0.0683071701315231,
+          "recall": 0.002053636143996134,
+          "balanced_accuracy": 0.4668732330062365,
+          "precision": 0.05014749262536873,
+          "f1": 0.003945688754787049
+        }
+      },
+      "by_group": [
+        {
+          "domain": "CICIoT2023",
+          "group": "benign",
+          "tn": 405,
+          "fp": 275,
+          "fn": 0,
+          "tp": 0,
+          "rows": 680,
+          "fpr": 0.40441176470588236,
+          "recall": null,
+          "balanced_accuracy": null,
+          "precision": 0.0,
+          "f1": 0.0
+        },
+        {
+          "domain": "CICIoT2023",
+          "group": "dos_tcp",
+          "tn": 0,
+          "fp": 0,
+          "fn": 862,
+          "tp": 108646,
+          "rows": 109508,
+          "fpr": null,
+          "recall": 0.9921284289732257,
+          "balanced_accuracy": null,
+          "precision": 1.0,
+          "f1": 0.9960486628711828
+        },
+        {
+          "domain": "CICIoT2023",
+          "group": "dos_udp",
+          "tn": 0,
+          "fp": 0,
+          "fn": 523289,
+          "tp": 177551,
+          "rows": 700840,
+          "fpr": null,
+          "recall": 0.253340277381428,
+          "balanced_accuracy": null,
+          "precision": 1.0,
+          "f1": 0.4042641602657586
+        },
+        {
+          "domain": "IoT-23",
+          "group": "CTU-IoT-Malware-Capture-21-1",
+          "tn": 3989,
+          "fp": 0,
+          "fn": 16522,
+          "tp": 33,
+          "rows": 20544,
+          "fpr": 0.0,
+          "recall": 0.0019933554817275745,
+          "balanced_accuracy": 0.5009966777408638,
+          "precision": 1.0,
+          "f1": 0.003978779840848806
+        },
+        {
+          "domain": "IoT-23",
+          "group": "CTU-IoT-Malware-Capture-42-1",
+          "tn": 4795,
+          "fp": 644,
+          "fn": 0,
+          "tp": 1,
+          "rows": 5440,
+          "fpr": 0.11840411840411835,
+          "recall": 1.0,
+          "balanced_accuracy": 0.9407979407979408,
+          "precision": 0.0015503875968992248,
+          "f1": 0.0030959752321981426
+        }
+      ],
+      "iot23_interval_only": {
+        "tn": 6707,
+        "fp": 576,
+        "fn": 16516,
+        "tp": 34,
+        "rows": 23833,
+        "fpr": 0.07908828779349164,
+        "recall": 0.002054380664652568,
+        "balanced_accuracy": 0.46148304643558047,
+        "precision": 0.05573770491803279,
+        "f1": 0.003962703962703963
+      },
+      "mean_domain_balanced_accuracy": 0.4706281488121132
+    },
+    {
+      "model": "random_forest",
+      "variant": "class_balanced",
+      "fit_seconds": 4.82985471900065,
+      "prediction_seconds": 0.2380845080006111,
+      "model_bytes": 279129,
+      "model_path": "models/random_forest_B_class_balanced.joblib",
+      "model_sha256": "692483b87a37c20d57f1bb479e07c49e8ede7208223d4d2625f1fa1eed5f9fc6",
+      "warnings": [],
+      "parameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 8,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": 300000,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 20,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 32,
+        "n_jobs": 2,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "overall": {
+        "tn": 7792,
+        "fp": 2316,
+        "fn": 2453,
+        "tp": 824451,
+        "rows": 837012,
+        "fpr": 0.22912544519192724,
+        "recall": 0.9970335129591826,
+        "balanced_accuracy": 0.8839540338836277,
+        "precision": 0.9971987270899781,
+        "f1": 0.9971161131809169
+      },
+      "by_domain": {
+        "CICIoT2023": {
+          "tn": 670,
+          "fp": 10,
+          "fn": 2095,
+          "tp": 808253,
+          "rows": 811028,
+          "fpr": 0.014705882352941124,
+          "recall": 0.9974146909722736,
+          "balanced_accuracy": 0.9913544043096663,
+          "precision": 0.9999876277894695,
+          "f1": 0.9986995022275272
+        },
+        "IoT-23": {
+          "tn": 7122,
+          "fp": 2306,
+          "fn": 358,
+          "tp": 16198,
+          "rows": 25984,
+          "fpr": 0.24459058124734834,
+          "recall": 0.9783764194249819,
+          "balanced_accuracy": 0.8668929190888168,
+          "precision": 0.8753782965845223,
+          "f1": 0.9240159726183685
+        }
+      },
+      "by_group": [
+        {
+          "domain": "CICIoT2023",
+          "group": "benign",
+          "tn": 670,
+          "fp": 10,
+          "fn": 0,
+          "tp": 0,
+          "rows": 680,
+          "fpr": 0.014705882352941124,
+          "recall": null,
+          "balanced_accuracy": null,
+          "precision": 0.0,
+          "f1": 0.0
+        },
+        {
+          "domain": "CICIoT2023",
+          "group": "dos_tcp",
+          "tn": 0,
+          "fp": 0,
+          "fn": 1169,
+          "tp": 108339,
+          "rows": 109508,
+          "fpr": null,
+          "recall": 0.9893249808233189,
+          "balanced_accuracy": null,
+          "precision": 1.0,
+          "f1": 0.9946338485267183
+        },
+        {
+          "domain": "CICIoT2023",
+          "group": "dos_udp",
+          "tn": 0,
+          "fp": 0,
+          "fn": 926,
+          "tp": 699914,
+          "rows": 700840,
+          "fpr": null,
+          "recall": 0.9986787283830831,
+          "balanced_accuracy": null,
+          "precision": 1.0,
+          "f1": 0.9993389274633518
+        },
+        {
+          "domain": "IoT-23",
+          "group": "CTU-IoT-Malware-Capture-21-1",
+          "tn": 3989,
+          "fp": 0,
+          "fn": 358,
+          "tp": 16197,
+          "rows": 20544,
+          "fpr": 0.0,
+          "recall": 0.9783751132588342,
+          "balanced_accuracy": 0.989187556629417,
+          "precision": 1.0,
+          "f1": 0.9890693698094772
+        },
+        {
+          "domain": "IoT-23",
+          "group": "CTU-IoT-Malware-Capture-42-1",
+          "tn": 3133,
+          "fp": 2306,
+          "fn": 0,
+          "tp": 1,
+          "rows": 5440,
+          "fpr": 0.42397499540356687,
+          "recall": 1.0,
+          "balanced_accuracy": 0.7880125022982165,
+          "precision": 0.00043346337234503684,
+          "f1": 0.0008665511265164644
+        }
+      ],
+      "iot23_interval_only": {
+        "tn": 5429,
+        "fp": 1854,
+        "fn": 358,
+        "tp": 16192,
+        "rows": 23833,
+        "fpr": 0.25456542633530144,
+        "recall": 0.9783685800604229,
+        "balanced_accuracy": 0.8619015768625607,
+        "precision": 0.8972625512578964,
+        "f1": 0.9360619724823679
+      },
+      "mean_domain_balanced_accuracy": 0.9291236616992415
+    },
+    {
+      "model": "lightgbm",
+      "variant": "class_balanced",
+      "fit_seconds": 6.784385431999908,
+      "prediction_seconds": 0.3208080519998475,
+      "model_bytes": 229750,
+      "model_path": "models/lightgbm_B_class_balanced.joblib",
+      "model_sha256": "29cc842f560abe8c89a68517cbb957aa37691d473962491d7db683368b63cf39",
+      "warnings": [],
+      "parameters": {
+        "boosting_type": "gbdt",
+        "class_weight": null,
+        "colsample_bytree": 1.0,
+        "importance_type": "split",
+        "learning_rate": 0.1,
+        "max_depth": 8,
+        "min_child_samples": 20,
+        "min_child_weight": 0.001,
+        "min_split_gain": 0.0,
+        "n_estimators": 64,
+        "n_jobs": 2,
+        "num_leaves": 31,
+        "objective": "binary",
+        "random_state": 42,
+        "reg_alpha": 0.0,
+        "reg_lambda": 0.0,
+        "subsample": 1.0,
+        "subsample_for_bin": 200000,
+        "subsample_freq": 0,
+        "deterministic": true,
+        "force_col_wise": true,
+        "verbosity": -1
+      },
+      "overall": {
+        "tn": 7316,
+        "fp": 2792,
+        "fn": 2031,
+        "tp": 824873,
+        "rows": 837012,
+        "fpr": 0.2762168579343095,
+        "recall": 0.9975438503139421,
+        "balanced_accuracy": 0.8606634961898163,
+        "precision": 0.9966266545039357,
+        "f1": 0.997085041482102
+      },
+      "by_domain": {
+        "CICIoT2023": {
+          "tn": 668,
+          "fp": 12,
+          "fn": 1969,
+          "tp": 808379,
+          "rows": 811028,
+          "fpr": 0.01764705882352946,
+          "recall": 0.9975701797252539,
+          "balanced_accuracy": 0.9899615604508623,
+          "precision": 0.9999851556981708,
+          "f1": 0.9987762079001
+        },
+        "IoT-23": {
+          "tn": 6648,
+          "fp": 2780,
+          "fn": 62,
+          "tp": 16494,
+          "rows": 25984,
+          "fpr": 0.29486635553669915,
+          "recall": 0.99625513409036,
+          "balanced_accuracy": 0.8506943892768304,
+          "precision": 0.8557642419840199,
+          "f1": 0.9206809935807982
+        }
+      },
+      "by_group": [
+        {
+          "domain": "CICIoT2023",
+          "group": "benign",
+          "tn": 668,
+          "fp": 12,
+          "fn": 0,
+          "tp": 0,
+          "rows": 680,
+          "fpr": 0.01764705882352946,
+          "recall": null,
+          "balanced_accuracy": null,
+          "precision": 0.0,
+          "f1": 0.0
+        },
+        {
+          "domain": "CICIoT2023",
+          "group": "dos_tcp",
+          "tn": 0,
+          "fp": 0,
+          "fn": 1097,
+          "tp": 108411,
+          "rows": 109508,
+          "fpr": null,
+          "recall": 0.9899824670343719,
+          "balanced_accuracy": null,
+          "precision": 1.0,
+          "f1": 0.9949660194843039
+        },
+        {
+          "domain": "CICIoT2023",
+          "group": "dos_udp",
+          "tn": 0,
+          "fp": 0,
+          "fn": 872,
+          "tp": 699968,
+          "rows": 700840,
+          "fpr": null,
+          "recall": 0.99875577877975,
+          "balanced_accuracy": null,
+          "precision": 1.0,
+          "f1": 0.9993775021273437
+        },
+        {
+          "domain": "IoT-23",
+          "group": "CTU-IoT-Malware-Capture-21-1",
+          "tn": 3986,
+          "fp": 3,
+          "fn": 62,
+          "tp": 16493,
+          "rows": 20544,
+          "fpr": 0.0007520681875157198,
+          "recall": 0.9962549078828149,
+          "balanced_accuracy": 0.9977514198476496,
+          "precision": 0.9998181377303589,
+          "f1": 0.9980333424102145
+        },
+        {
+          "domain": "IoT-23",
+          "group": "CTU-IoT-Malware-Capture-42-1",
+          "tn": 2662,
+          "fp": 2777,
+          "fn": 0,
+          "tp": 1,
+          "rows": 5440,
+          "fpr": 0.5105717962860821,
+          "recall": 1.0,
+          "balanced_accuracy": 0.744714101856959,
+          "precision": 0.0003599712023038157,
+          "f1": 0.0007196833393306944
+        }
+      ],
+      "iot23_interval_only": {
+        "tn": 4955,
+        "fp": 2328,
+        "fn": 62,
+        "tp": 16488,
+        "rows": 23833,
+        "fpr": 0.31964849649869564,
+        "recall": 0.9962537764350453,
+        "balanced_accuracy": 0.8383026399681748,
+        "precision": 0.8762755102040817,
+        "f1": 0.9324209692925408
+      },
+      "mean_domain_balanced_accuracy": 0.9203279748638463
+    },
+    {
+      "model": "decision_tree",
+      "variant": "domain_class_scenario_balanced",
+      "fit_seconds": 3.0766742779997003,
+      "prediction_seconds": 0.019723134999367176,
+      "model_bytes": 18681,
+      "model_path": "models/decision_tree_B_domain_class_scenario_balanced.joblib",
+      "model_sha256": "21cb57d46e9d085fd4fb897602141e47e78712cd6b2a86fe513c93faa9bf41cb",
+      "warnings": [],
+      "parameters": {
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 8,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 20,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "random_state": 42,
+        "splitter": "best"
+      },
+      "overall": {
+        "tn": 7245,
+        "fp": 2863,
+        "fn": 1892,
+        "tp": 825012,
+        "rows": 837012,
+        "fpr": 0.2832409972299169,
+        "recall": 0.9977119472151543,
+        "balanced_accuracy": 0.8572354749926188,
+        "precision": 0.996541748452363,
+        "f1": 0.9971265045060398
+      },
+      "by_domain": {
+        "CICIoT2023": {
+          "tn": 662,
+          "fp": 18,
+          "fn": 1879,
+          "tp": 808469,
+          "rows": 811028,
+          "fpr": 0.026470588235294135,
+          "recall": 0.9976812431202396,
+          "balanced_accuracy": 0.9856053274424728,
+          "precision": 0.9999777361911818,
+          "f1": 0.9988281696405131
+        },
+        "IoT-23": {
+          "tn": 6583,
+          "fp": 2845,
+          "fn": 13,
+          "tp": 16543,
+          "rows": 25984,
+          "fpr": 0.3017607127704709,
+          "recall": 0.9992147861802367,
+          "balanced_accuracy": 0.8487270367048829,
+          "precision": 0.8532597482979163,
+          "f1": 0.9204874248831516
+        }
+      },
+      "by_group": [
+        {
+          "domain": "CICIoT2023",
+          "group": "benign",
+          "tn": 662,
+          "fp": 18,
+          "fn": 0,
+          "tp": 0,
+          "rows": 680,
+          "fpr": 0.026470588235294135,
+          "recall": null,
+          "balanced_accuracy": null,
+          "precision": 0.0,
+          "f1": 0.0
+        },
+        {
+          "domain": "CICIoT2023",
+          "group": "dos_tcp",
+          "tn": 0,
+          "fp": 0,
+          "fn": 1026,
+          "tp": 108482,
+          "rows": 109508,
+          "fpr": null,
+          "recall": 0.9906308214924937,
+          "balanced_accuracy": null,
+          "precision": 1.0,
+          "f1": 0.9952933620808294
+        },
+        {
+          "domain": "CICIoT2023",
+          "group": "dos_udp",
+          "tn": 0,
+          "fp": 0,
+          "fn": 853,
+          "tp": 699987,
+          "rows": 700840,
+          "fpr": null,
+          "recall": 0.9987828891045032,
+          "balanced_accuracy": null,
+          "precision": 1.0,
+          "f1": 0.9993910739870091
+        },
+        {
+          "domain": "IoT-23",
+          "group": "CTU-IoT-Malware-Capture-21-1",
+          "tn": 3989,
+          "fp": 0,
+          "fn": 13,
+          "tp": 16542,
+          "rows": 20544,
+          "fpr": 0.0,
+          "recall": 0.9992147387496225,
+          "balanced_accuracy": 0.9996073693748113,
+          "precision": 1.0,
+          "f1": 0.9996072151554521
+        },
+        {
+          "domain": "IoT-23",
+          "group": "CTU-IoT-Malware-Capture-42-1",
+          "tn": 2594,
+          "fp": 2845,
+          "fn": 0,
+          "tp": 1,
+          "rows": 5440,
+          "fpr": 0.523074094502666,
+          "recall": 1.0,
+          "balanced_accuracy": 0.738462952748667,
+          "precision": 0.00035137034434293746,
+          "f1": 0.0007024938531787847
+        }
+      ],
+      "iot23_interval_only": {
+        "tn": 4897,
+        "fp": 2386,
+        "fn": 13,
+        "tp": 16537,
+        "rows": 23833,
+        "fpr": 0.32761224770012354,
+        "recall": 0.999214501510574,
+        "balanced_accuracy": 0.8358011269052252,
+        "precision": 0.8739100565449454,
+        "f1": 0.9323710991458293
+      },
+      "mean_domain_balanced_accuracy": 0.9171661820736778
+    },
+    {
+      "model": "logistic_regression",
+      "variant": "domain_class_scenario_balanced",
+      "fit_seconds": 26.34865608200016,
+      "prediction_seconds": 0.12494716900073399,
+      "model_bytes": 2513,
+      "model_path": "models/logistic_regression_B_domain_class_scenario_balanced.joblib",
+      "model_sha256": "7db7a4e56f1c4ff07ace2ea94bac80c76026be70f4ccfea8fbb790f4c4b5a614",
+      "warnings": [],
+      "parameters": {
+        "scaler": "weighted StandardScaler",
+        "classifier": {
+          "C": 1.0,
+          "class_weight": null,
+          "dual": false,
+          "fit_intercept": true,
+          "intercept_scaling": 1,
+          "l1_ratio": null,
+          "max_iter": 200,
+          "multi_class": "deprecated",
+          "n_jobs": null,
+          "penalty": "l2",
+          "random_state": 42,
+          "solver": "lbfgs",
+          "tol": 0.0001,
+          "verbose": 0,
+          "warm_start": false
+        }
+      },
+      "overall": {
+        "tn": 7095,
+        "fp": 3013,
+        "fn": 148294,
+        "tp": 678610,
+        "rows": 837012,
+        "fpr": 0.29808072813612985,
+        "recall": 0.8206635836808143,
+        "balanced_accuracy": 0.7612914277723422,
+        "precision": 0.9955796679396088,
+        "f1": 0.8996988452974325
+      },
+      "by_domain": {
+        "CICIoT2023": {
+          "tn": 583,
+          "fp": 97,
+          "fn": 147952,
+          "tp": 662396,
+          "rows": 811028,
+          "fpr": 0.14264705882352946,
+          "recall": 0.8174216509450261,
+          "balanced_accuracy": 0.8373872960607482,
+          "precision": 0.9998535833586166,
+          "f1": 0.899480663561104
+        },
+        "IoT-23": {
+          "tn": 6512,
+          "fp": 2916,
+          "fn": 342,
+          "tp": 16214,
+          "rows": 25984,
+          "fpr": 0.30929147221043696,
+          "recall": 0.9793428364339213,
+          "balanced_accuracy": 0.8350256821117421,
+          "precision": 0.847569262937794,
+          "f1": 0.9087036933251135
+        }
+      },
+      "by_group": [
+        {
+          "domain": "CICIoT2023",
+          "group": "benign",
+          "tn": 583,
+          "fp": 97,
+          "fn": 0,
+          "tp": 0,
+          "rows": 680,
+          "fpr": 0.14264705882352946,
+          "recall": null,
+          "balanced_accuracy": null,
+          "precision": 0.0,
+          "f1": 0.0
+        },
+        {
+          "domain": "CICIoT2023",
+          "group": "dos_tcp",
+          "tn": 0,
+          "fp": 0,
+          "fn": 735,
+          "tp": 108773,
+          "rows": 109508,
+          "fpr": null,
+          "recall": 0.9932881615954998,
+          "balanced_accuracy": null,
+          "precision": 1.0,
+          "f1": 0.9966327806817817
+        },
+        {
+          "domain": "CICIoT2023",
+          "group": "dos_udp",
+          "tn": 0,
+          "fp": 0,
+          "fn": 147217,
+          "tp": 553623,
+          "rows": 700840,
+          "fpr": null,
+          "recall": 0.7899420695165801,
+          "balanced_accuracy": null,
+          "precision": 1.0,
+          "f1": 0.8826454028536513
+        },
+        {
+          "domain": "IoT-23",
+          "group": "CTU-IoT-Malware-Capture-21-1",
+          "tn": 2650,
+          "fp": 1339,
+          "fn": 342,
+          "tp": 16213,
+          "rows": 20544,
+          "fpr": 0.33567310102782655,
+          "recall": 0.9793415886439142,
+          "balanced_accuracy": 0.8218342438080438,
+          "precision": 0.9237123974475843,
+          "f1": 0.9507139296918521
+        },
+        {
+          "domain": "IoT-23",
+          "group": "CTU-IoT-Malware-Capture-42-1",
+          "tn": 3862,
+          "fp": 1577,
+          "fn": 0,
+          "tp": 1,
+          "rows": 5440,
+          "fpr": 0.28994300422871855,
+          "recall": 1.0,
+          "balanced_accuracy": 0.8550284978856407,
+          "precision": 0.0006337135614702154,
+          "f1": 0.001266624445851805
+        }
+      ],
+      "iot23_interval_only": {
+        "tn": 4987,
+        "fp": 2296,
+        "fn": 342,
+        "tp": 16208,
+        "rows": 23833,
+        "fpr": 0.31525470273239053,
+        "recall": 0.9793353474320242,
+        "balanced_accuracy": 0.8320403223498168,
+        "precision": 0.8759187202766969,
+        "f1": 0.9247446796371313
+      },
+      "mean_domain_balanced_accuracy": 0.8362064890862452
+    },
+    {
+      "model": "random_forest",
+      "variant": "domain_class_scenario_balanced",
+      "fit_seconds": 5.1181082839993906,
+      "prediction_seconds": 0.2476742100006959,
+      "model_bytes": 331289,
+      "model_path": "models/random_forest_B_domain_class_scenario_balanced.joblib",
+      "model_sha256": "43c627e069ad6f3d9068bd43c79dbf386fb74a8eabd497c586f120758ea8a358",
+      "warnings": [],
+      "parameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": 8,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": 300000,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 20,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 32,
+        "n_jobs": 2,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "overall": {
+        "tn": 7281,
+        "fp": 2827,
+        "fn": 2314,
+        "tp": 824590,
+        "rows": 837012,
+        "fpr": 0.27967946181242576,
+        "recall": 0.997201609860395,
+        "balanced_accuracy": 0.8587610740239846,
+        "precision": 0.9965833431026919,
+        "f1": 0.9968923806202061
+      },
+      "by_domain": {
+        "CICIoT2023": {
+          "tn": 666,
+          "fp": 14,
+          "fn": 1976,
+          "tp": 808372,
+          "rows": 811028,
+          "fpr": 0.020588235294117685,
+          "recall": 0.9975615414611994,
+          "balanced_accuracy": 0.9884866530835408,
+          "precision": 0.9999826815407491,
+          "f1": 0.998770644219495
+        },
+        "IoT-23": {
+          "tn": 6615,
+          "fp": 2813,
+          "fn": 338,
+          "tp": 16218,
+          "rows": 25984,
+          "fpr": 0.29836656767076797,
+          "recall": 0.979584440686156,
+          "balanced_accuracy": 0.8406089365076941,
+          "precision": 0.852188534496348,
+          "f1": 0.9114564307190828
+        }
+      },
+      "by_group": [
+        {
+          "domain": "CICIoT2023",
+          "group": "benign",
+          "tn": 666,
+          "fp": 14,
+          "fn": 0,
+          "tp": 0,
+          "rows": 680,
+          "fpr": 0.020588235294117685,
+          "recall": null,
+          "balanced_accuracy": null,
+          "precision": 0.0,
+          "f1": 0.0
+        },
+        {
+          "domain": "CICIoT2023",
+          "group": "dos_tcp",
+          "tn": 0,
+          "fp": 0,
+          "fn": 1061,
+          "tp": 108447,
+          "rows": 109508,
+          "fpr": null,
+          "recall": 0.9903112101398984,
+          "balanced_accuracy": null,
+          "precision": 1.0,
+          "f1": 0.995132022665229
+        },
+        {
+          "domain": "CICIoT2023",
+          "group": "dos_udp",
+          "tn": 0,
+          "fp": 0,
+          "fn": 915,
+          "tp": 699925,
+          "rows": 700840,
+          "fpr": null,
+          "recall": 0.998694423834256,
+          "balanced_accuracy": null,
+          "precision": 1.0,
+          "f1": 0.9993467855064911
+        },
+        {
+          "domain": "IoT-23",
+          "group": "CTU-IoT-Malware-Capture-21-1",
+          "tn": 3989,
+          "fp": 0,
+          "fn": 338,
+          "tp": 16217,
+          "rows": 20544,
+          "fpr": 0.0,
+          "recall": 0.9795832074901842,
+          "balanced_accuracy": 0.9897916037450921,
+          "precision": 1.0,
+          "f1": 0.989686317588185
+        },
+        {
+          "domain": "IoT-23",
+          "group": "CTU-IoT-Malware-Capture-42-1",
+          "tn": 2626,
+          "fp": 2813,
+          "fn": 0,
+          "tp": 1,
+          "rows": 5440,
+          "fpr": 0.5171906600478029,
+          "recall": 1.0,
+          "balanced_accuracy": 0.7414046699760986,
+          "precision": 0.00035536602700781805,
+          "f1": 0.0007104795737122557
+        }
+      ],
+      "iot23_interval_only": {
+        "tn": 4929,
+        "fp": 2354,
+        "fn": 338,
+        "tp": 16212,
+        "rows": 23833,
+        "fpr": 0.32321845393381843,
+        "recall": 0.9795770392749245,
+        "balanced_accuracy": 0.828179292670553,
+        "precision": 0.8732090918883981,
+        "f1": 0.9233397881307666
+      },
+      "mean_domain_balanced_accuracy": 0.9145477947956174
+    },
+    {
+      "model": "lightgbm",
+      "variant": "domain_class_scenario_balanced",
+      "fit_seconds": 6.944808704000025,
+      "prediction_seconds": 0.3790959379984997,
+      "model_bytes": 228454,
+      "model_path": "models/lightgbm_B_domain_class_scenario_balanced.joblib",
+      "model_sha256": "1742f5a14f53a1afc0065e49b6197cde08ecfa8773ff927f48157482c4793687",
+      "warnings": [],
+      "parameters": {
+        "boosting_type": "gbdt",
+        "class_weight": null,
+        "colsample_bytree": 1.0,
+        "importance_type": "split",
+        "learning_rate": 0.1,
+        "max_depth": 8,
+        "min_child_samples": 20,
+        "min_child_weight": 0.001,
+        "min_split_gain": 0.0,
+        "n_estimators": 64,
+        "n_jobs": 2,
+        "num_leaves": 31,
+        "objective": "binary",
+        "random_state": 42,
+        "reg_alpha": 0.0,
+        "reg_lambda": 0.0,
+        "subsample": 1.0,
+        "subsample_for_bin": 200000,
+        "subsample_freq": 0,
+        "deterministic": true,
+        "force_col_wise": true,
+        "verbosity": -1
+      },
+      "overall": {
+        "tn": 7278,
+        "fp": 2830,
+        "fn": 2026,
+        "tp": 824878,
+        "rows": 837012,
+        "fpr": 0.27997625643055,
+        "recall": 0.9975498969650649,
+        "balanced_accuracy": 0.8587868202672575,
+        "precision": 0.9965809198412967,
+        "f1": 0.9970651729831526
+      },
+      "by_domain": {
+        "CICIoT2023": {
+          "tn": 667,
+          "fp": 13,
+          "fn": 1971,
+          "tp": 808377,
+          "rows": 811028,
+          "fpr": 0.019117647058823573,
+          "recall": 0.9975677116498097,
+          "balanced_accuracy": 0.9892250322954931,
+          "precision": 0.9999839186531253,
+          "f1": 0.9987743538484919
+        },
+        "IoT-23": {
+          "tn": 6611,
+          "fp": 2817,
+          "fn": 55,
+          "tp": 16501,
+          "rows": 25984,
+          "fpr": 0.29879083580823085,
+          "recall": 0.9966779415317709,
+          "balanced_accuracy": 0.84894355286177,
+          "precision": 0.8541774510818926,
+          "f1": 0.9199420192897363
+        }
+      },
+      "by_group": [
+        {
+          "domain": "CICIoT2023",
+          "group": "benign",
+          "tn": 667,
+          "fp": 13,
+          "fn": 0,
+          "tp": 0,
+          "rows": 680,
+          "fpr": 0.019117647058823573,
+          "recall": null,
+          "balanced_accuracy": null,
+          "precision": 0.0,
+          "f1": 0.0
+        },
+        {
+          "domain": "CICIoT2023",
+          "group": "dos_tcp",
+          "tn": 0,
+          "fp": 0,
+          "fn": 1086,
+          "tp": 108422,
+          "rows": 109508,
+          "fpr": null,
+          "recall": 0.9900829163166162,
+          "balanced_accuracy": null,
+          "precision": 1.0,
+          "f1": 0.9950167484972239
+        },
+        {
+          "domain": "CICIoT2023",
+          "group": "dos_udp",
+          "tn": 0,
+          "fp": 0,
+          "fn": 885,
+          "tp": 699955,
+          "rows": 700840,
+          "fpr": null,
+          "recall": 0.9987372296101821,
+          "balanced_accuracy": null,
+          "precision": 1.0,
+          "f1": 0.9993682159059677
+        },
+        {
+          "domain": "IoT-23",
+          "group": "CTU-IoT-Malware-Capture-21-1",
+          "tn": 3988,
+          "fp": 1,
+          "fn": 55,
+          "tp": 16500,
+          "rows": 20544,
+          "fpr": 0.0002506893958386103,
+          "recall": 0.9966777408637874,
+          "balanced_accuracy": 0.9982135257339744,
+          "precision": 0.9999393976122659,
+          "f1": 0.9983059051306873
+        },
+        {
+          "domain": "IoT-23",
+          "group": "CTU-IoT-Malware-Capture-42-1",
+          "tn": 2623,
+          "fp": 2816,
+          "fn": 0,
+          "tp": 1,
+          "rows": 5440,
+          "fpr": 0.5177422320279463,
+          "recall": 1.0,
+          "balanced_accuracy": 0.7411288839860268,
+          "precision": 0.0003549875754348598,
+          "f1": 0.0007097232079489
+        }
+      ],
+      "iot23_interval_only": {
+        "tn": 4918,
+        "fp": 2365,
+        "fn": 55,
+        "tp": 16495,
+        "rows": 23833,
+        "fpr": 0.32472882054098584,
+        "recall": 0.9966767371601208,
+        "balanced_accuracy": 0.8359739583095676,
+        "precision": 0.8746023329798516,
+        "f1": 0.9316577238068342
+      },
+      "mean_domain_balanced_accuracy": 0.9190842925786316
+    }
+  ]
+}
