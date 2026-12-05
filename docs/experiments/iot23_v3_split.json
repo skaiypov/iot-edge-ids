@@ -1,0 +1,236 @@
+{
+  "version": "v3",
+  "status": "planned_split_before_new_scenario_processing",
+  "source": "IoT-23 local README metadata and archive member listing",
+  "archive_prefix": "opt/Malware-Project/BigDataset/IoTScenarios/",
+  "ciciot2023": {
+    "train": "existing V2 train only",
+    "validation": "existing V2 validation",
+    "test": "existing V2 test; previously evaluated, regression check only"
+  },
+  "notes": [
+    "Sample SHA-256 values are reported in README files, not independently computed from malware binaries.",
+    "All six previously evaluated IoT-23 scenarios are development data, not independent test data.",
+    "The normal-device scenarios are not independent unseen-device tests. For anomaly detection, define disjoint chronological training and calibration blocks before fitting.",
+    "Capture-36-1 and Capture-7-1 have identical reported sample hashes despite differing names; no unseen-family claim for 36-1.",
+    "No additional or derivative PCAPs are selected. Actual label coverage, PCAP integrity and class availability require audit.",
+    "Use new test scenarios only after freezing V3 and its evaluation protocol. Reserve scenarios are not used for the initial experiment."
+  ],
+  "scenarios": [
+    {
+      "scenario": "CTU-Honeypot-Capture-4-1",
+      "role": "train",
+      "device": "Philips Hue",
+      "family_as_reported": null,
+      "sample_sha256": null,
+      "previously_seen": true,
+      "pcap": "CTU-Honeypot-Capture-4-1/2018-10-25-14-06-32-192.168.1.132.pcap",
+      "labels": "CTU-Honeypot-Capture-4-1/bro/conn.log.labeled"
+    },
+    {
+      "scenario": "CTU-Honeypot-Capture-5-1",
+      "role": "train",
+      "device": "Amazon Echo Dot",
+      "family_as_reported": null,
+      "sample_sha256": null,
+      "previously_seen": true,
+      "pcap": "CTU-Honeypot-Capture-5-1/2018-09-21-capture.pcap",
+      "labels": "CTU-Honeypot-Capture-5-1/bro/conn.log.labeled"
+    },
+    {
+      "scenario": "CTU-Honeypot-Capture-7-1/Somfy-01",
+      "role": "train",
+      "device": "Somfy Gateway",
+      "family_as_reported": null,
+      "sample_sha256": null,
+      "previously_seen": true,
+      "pcap": "CTU-Honeypot-Capture-7-1/Somfy-01/2019-07-03-15-15-47-first_start_somfy_gateway.pcap",
+      "labels": "CTU-Honeypot-Capture-7-1/Somfy-01/bro/conn.log.labeled"
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-1-1",
+      "role": "train",
+      "family_as_reported": "Hide and Seek",
+      "sample_sha256": "ee6fe7f885550af73a6df745d983e16c327ca3253067036744870db17a0c3437",
+      "previously_seen": false,
+      "pcap": "CTU-IoT-Malware-Capture-1-1/2018-05-09-192.168.100.103.pcap",
+      "labels": "CTU-IoT-Malware-Capture-1-1/bro/conn.log.labeled"
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-3-1",
+      "role": "train",
+      "family_as_reported": "Muhstik",
+      "sample_sha256": "5ce13670bc875e913e6f087a4ac0a9e343347d5babb3b5c63e1d1b199371f69a",
+      "previously_seen": true,
+      "pcap": "CTU-IoT-Malware-Capture-3-1/2018-05-21_capture.pcap",
+      "labels": "CTU-IoT-Malware-Capture-3-1/bro/conn.log.labeled"
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-7-1",
+      "role": "reserve",
+      "family_as_reported": "Linux.Mirai",
+      "sample_sha256": "fdb74bae02106a08e1afa9ac408b8d97521f9414bbb6af874f6574a75656dfc8",
+      "previously_seen": false,
+      "pcap": "CTU-IoT-Malware-Capture-7-1/2018-07-20-17-31-20-192.168.100.108.pcap",
+      "labels": "CTU-IoT-Malware-Capture-7-1/bro/conn.log.labeled",
+      "reserve_constraint": "test_only"
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-8-1",
+      "role": "train",
+      "family_as_reported": "Hakai",
+      "sample_sha256": "f05e731a3dca8868af3a05ae4867a39f397e0d54221229c0be74c8a20d00e364",
+      "previously_seen": false,
+      "pcap": "CTU-IoT-Malware-Capture-8-1/2018-07-31-15-15-09-192.168.100.113.pcap",
+      "labels": "CTU-IoT-Malware-Capture-8-1/bro/conn.log.labeled"
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-9-1",
+      "role": "test",
+      "family_as_reported": "Linux.Hajime",
+      "sample_sha256": "af629ae5a79f715cdbcf9e1faf389a39bd96b887b019984e50798d013f38a466",
+      "previously_seen": false,
+      "pcap": "CTU-IoT-Malware-Capture-9-1/2018-07-25-10-53-16-192.168.100.111.pcap",
+      "labels": "CTU-IoT-Malware-Capture-9-1/bro/conn.log.labeled",
+      "test_stratum": "unseen_reported_family"
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-17-1",
+      "role": "reserve",
+      "family_as_reported": "Kenjiro",
+      "sample_sha256": "8b8f2a110c76a3f7746407dfd03ba2aeeff02ff617dc14059b82f077552a6aaf",
+      "previously_seen": false,
+      "pcap": "CTU-IoT-Malware-Capture-17-1/2018-09-06-11-43-12-192.168.100.111.pcap",
+      "labels": "CTU-IoT-Malware-Capture-17-1/bro/conn.log.labeled",
+      "reserve_constraint": "train_only"
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-20-1",
+      "role": "train",
+      "family_as_reported": "Torii",
+      "sample_sha256": "df1e57a0cd4f6475d41949dff1cf2af426c52a6107c3039745f135370031e49d",
+      "previously_seen": true,
+      "pcap": "CTU-IoT-Malware-Capture-20-1/2018-10-02-13-12-30-192.168.100.103.pcap",
+      "labels": "CTU-IoT-Malware-Capture-20-1/bro/conn.log.labeled"
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-21-1",
+      "role": "validation",
+      "family_as_reported": "Torii",
+      "sample_sha256": "8e3a282bf25e767dc97b3f8b5d85130d90ffe7cc398904a51f5b3a2a92515e4f",
+      "previously_seen": false,
+      "pcap": "CTU-IoT-Malware-Capture-21-1/2018-10-03-15-22-32-192.168.100.113.pcap",
+      "labels": "CTU-IoT-Malware-Capture-21-1/bro/conn.log.labeled"
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-33-1",
+      "role": "train",
+      "family_as_reported": "Kenjiro",
+      "sample_sha256": "8b8f2a110c76a3f7746407dfd03ba2aeeff02ff617dc14059b82f077552a6aaf",
+      "previously_seen": false,
+      "pcap": "CTU-IoT-Malware-Capture-33-1/2018-12-20-21-10-00-192.168.1.197.pcap",
+      "labels": "CTU-IoT-Malware-Capture-33-1/bro/conn.log.labeled"
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-34-1",
+      "role": "train",
+      "family_as_reported": "Mirai",
+      "sample_sha256": "49fd1cb22e0325c1f9038160da534fc23672e5509e903a94ce5bcddc893eb2c0",
+      "previously_seen": true,
+      "pcap": "CTU-IoT-Malware-Capture-34-1/2018-12-21-15-50-14-192.168.1.195.pcap",
+      "labels": "CTU-IoT-Malware-Capture-34-1/bro/conn.log.labeled"
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-35-1",
+      "role": "reserve",
+      "family_as_reported": "Mirai",
+      "sample_sha256": "3f9ab714778fb0493ed55050adfb5936159a097987ad8a6736e12e25734e47c3",
+      "previously_seen": false,
+      "pcap": "CTU-IoT-Malware-Capture-35-1/2018-12-21-15-33-59-192.168.1.196.pcap",
+      "labels": "CTU-IoT-Malware-Capture-35-1/bro/conn.log.labeled"
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-36-1",
+      "role": "test",
+      "family_as_reported": "Okiru",
+      "sample_sha256": "fdb74bae02106a08e1afa9ac408b8d97521f9414bbb6af874f6574a75656dfc8",
+      "previously_seen": false,
+      "pcap": "CTU-IoT-Malware-Capture-36-1/2018-12-21-13-36-41-192.168.1.198.pcap",
+      "labels": "CTU-IoT-Malware-Capture-36-1/bro/conn.log.labeled",
+      "test_stratum": "unseen_sample_ambiguous_family"
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-39-1",
+      "role": "reserve",
+      "family_as_reported": "IRCBot",
+      "sample_sha256": "80555461c987303f528794b1e5d159bddcd93342772291bdf1562277101f0c6d",
+      "previously_seen": false,
+      "pcap": "CTU-IoT-Malware-Capture-39-1/2019-01-09-21-25-11-192.168.1.194.pcap",
+      "labels": "CTU-IoT-Malware-Capture-39-1/bro/conn.log.labeled"
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-42-1",
+      "role": "validation",
+      "family_as_reported": "Trojan",
+      "sample_sha256": "eff4251be3096d09c22400e60da5c2400ad7e3d37a4feb8b75426e9979eca4e8",
+      "previously_seen": false,
+      "pcap": "CTU-IoT-Malware-Capture-42-1/2019-01-10-14-34-38-192.168.1.197.pcap",
+      "labels": "CTU-IoT-Malware-Capture-42-1/bro/conn.log.labeled"
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-43-1",
+      "role": "reserve",
+      "family_as_reported": "Mirai",
+      "sample_sha256": "9d5374b9f13ed32baf68aae86d88f44b2d2a58400e1dce276b317d7b43abbd08",
+      "previously_seen": false,
+      "pcap": "CTU-IoT-Malware-Capture-43-1/2019-01-10-19-22-51-192.168.1.198.pcap",
+      "labels": "CTU-IoT-Malware-Capture-43-1/bro/conn.log.labeled"
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-44-1",
+      "role": "reserve",
+      "family_as_reported": "Mirai",
+      "sample_sha256": "d9851763cca92587cc2ddb29988f9c994c98519af3d29e6803b2f04ee03cf731",
+      "previously_seen": false,
+      "pcap": "CTU-IoT-Malware-Capture-44-1/2019-01-10-21-06-26-192.168.1.199.pcap",
+      "labels": "CTU-IoT-Malware-Capture-44-1/bro/conn.log.labeled"
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-48-1",
+      "role": "test",
+      "family_as_reported": "Mirai",
+      "sample_sha256": "34a912eab48408343a7a1d944756f67a4d9988981941fb55afa3ce9f30cfd706",
+      "previously_seen": false,
+      "pcap": "CTU-IoT-Malware-Capture-48-1/2019-02-28-19-15-13-192.168.1.200.pcap",
+      "labels": "CTU-IoT-Malware-Capture-48-1/bro/conn.log.labeled",
+      "test_stratum": "seen_family_unseen_sample"
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-49-1",
+      "role": "reserve",
+      "family_as_reported": "Mirai",
+      "sample_sha256": "4bd5dbf96fe7e695651b243b01fc86426d9214a832b7b7779f7ed56dcae13ead",
+      "previously_seen": false,
+      "pcap": "CTU-IoT-Malware-Capture-49-1/2019-02-28-20-50-15-192.168.1.193.pcap",
+      "labels": "CTU-IoT-Malware-Capture-49-1/bro/conn.log.labeled"
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-52-1",
+      "role": "reserve",
+      "family_as_reported": "Mirai",
+      "sample_sha256": "59ae671c44eae4f9f6d04f0030de12e5d0e2606415b58ca839c9fa7c3547f05f",
+      "previously_seen": false,
+      "pcap": "CTU-IoT-Malware-Capture-52-1/2019-03-08-13-24-30-192.168.1.197.pcap",
+      "labels": "CTU-IoT-Malware-Capture-52-1/bro/conn.log.labeled"
+    },
+    {
+      "scenario": "CTU-IoT-Malware-Capture-60-1",
+      "role": "reserve",
+      "family_as_reported": "Gafgyt",
+      "sample_sha256": "a3e04666349c92cf468657325c1a53ceb7eb7b2906b8cb27baba14f49083a3c1",
+      "previously_seen": false,
+      "pcap": "CTU-IoT-Malware-Capture-60-1/2019-09-20-02-40-32-192.168.1.195.pcap",
+      "labels": "CTU-IoT-Malware-Capture-60-1/bro/conn.log.labeled"
+    }
+  ]
+}
