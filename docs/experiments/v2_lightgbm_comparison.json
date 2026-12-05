@@ -1,0 +1,216 @@
+{
+  "scope": "Train and validation only; scenario labels; fixed settings",
+  "lightgbm_version": "4.6.0",
+  "feature_sets": {
+    "A": [
+      "protocol",
+      "duration_ms",
+      "total_packets",
+      "forward_packets",
+      "backward_packets",
+      "total_bytes",
+      "forward_bytes",
+      "backward_bytes",
+      "mean_packet_size",
+      "min_packet_size",
+      "max_packet_size",
+      "syn_count",
+      "ack_count",
+      "fin_count",
+      "rst_count"
+    ],
+    "B": [
+      "protocol",
+      "duration_ms",
+      "total_packets",
+      "forward_packets",
+      "backward_packets",
+      "total_bytes",
+      "forward_bytes",
+      "backward_bytes",
+      "mean_packet_size",
+      "min_packet_size",
+      "max_packet_size",
+      "syn_count",
+      "ack_count",
+      "fin_count",
+      "rst_count",
+      "flow_packets_per_window_second",
+      "flow_bytes_per_window_second",
+      "mean_interarrival_ms",
+      "packet_size_std",
+      "forward_packet_ratio",
+      "syn_ratio",
+      "ack_ratio",
+      "rst_ratio"
+    ],
+    "D": [
+      "protocol",
+      "duration_ms",
+      "total_packets",
+      "forward_packets",
+      "backward_packets",
+      "syn_count",
+      "ack_count",
+      "fin_count",
+      "rst_count",
+      "flow_packets_per_window_second",
+      "mean_interarrival_ms",
+      "forward_packet_ratio",
+      "syn_ratio",
+      "ack_ratio",
+      "rst_ratio"
+    ]
+  },
+  "training_rows": 2038244,
+  "validation_rows": 811028,
+  "training_windows": 72,
+  "validation_windows": 36,
+  "parameters": {
+    "objective": "binary",
+    "n_estimators": 64,
+    "learning_rate": 0.1,
+    "max_depth": 8,
+    "num_leaves": 31,
+    "min_child_samples": 20,
+    "n_jobs": 2,
+    "random_state": 42,
+    "deterministic": true,
+    "force_col_wise": true,
+    "verbosity": -1
+  },
+  "results": [
+    {
+      "model": "lightgbm",
+      "feature_set": "A",
+      "feature_count": 15,
+      "weighting": "class_balanced",
+      "fit_seconds": 3.7967538299999433,
+      "validation_prediction_seconds": 0.39415838300010364,
+      "model_bytes": 225186,
+      "native_model_bytes": 222860,
+      "model_path": "models/lightgbm_A.joblib",
+      "native_model_path": "models/lightgbm_A.txt",
+      "trees": 64,
+      "nodes": 3904,
+      "tn": 675,
+      "fp": 5,
+      "fn": 1774,
+      "tp": 808574,
+      "accuracy": 0.9978064875688633,
+      "precision": 0.9999938163123208,
+      "recall": 0.9978108170810566,
+      "fpr": 0.007352941176470588,
+      "f1": 0.9989011240160921,
+      "balanced_accuracy": 0.995228937952293,
+      "mean_window_fpr": 0.007627760406488271,
+      "mean_window_attack_recall": 0.9913361810500891,
+      "window_balanced_accuracy": 0.9918542103218004,
+      "by_scenario": {
+        "benign": {
+          "windows": 12,
+          "mean_window_correct_rate": 0.9923722395935117,
+          "worst_window_correct_rate": 0.9464285714285714
+        },
+        "dos_tcp": {
+          "windows": 12,
+          "mean_window_correct_rate": 0.9838464846936247,
+          "worst_window_correct_rate": 0.9318777292576419
+        },
+        "dos_udp": {
+          "windows": 12,
+          "mean_window_correct_rate": 0.9988258774065534,
+          "worst_window_correct_rate": 0.9982683045619352
+        }
+      }
+    },
+    {
+      "model": "lightgbm",
+      "feature_set": "B",
+      "feature_count": 23,
+      "weighting": "class_balanced",
+      "fit_seconds": 4.311034034999466,
+      "validation_prediction_seconds": 0.41941548499926284,
+      "model_bytes": 225238,
+      "native_model_bytes": 222754,
+      "model_path": "models/lightgbm_B.joblib",
+      "native_model_path": "models/lightgbm_B.txt",
+      "trees": 64,
+      "nodes": 3904,
+      "tn": 678,
+      "fp": 2,
+      "fn": 1779,
+      "tp": 808569,
+      "accuracy": 0.9978040215627574,
+      "precision": 0.9999975265004557,
+      "recall": 0.9978046468924462,
+      "fpr": 0.0029411764705882353,
+      "f1": 0.998899883193662,
+      "balanced_accuracy": 0.997431735210929,
+      "mean_window_fpr": 0.0034260797342192673,
+      "mean_window_attack_recall": 0.9912692196132555,
+      "window_balanced_accuracy": 0.9939215699395181,
+      "by_scenario": {
+        "benign": {
+          "windows": 12,
+          "mean_window_correct_rate": 0.9965739202657807,
+          "worst_window_correct_rate": 0.9767441860465116
+        },
+        "dos_tcp": {
+          "windows": 12,
+          "mean_window_correct_rate": 0.9837017466957364,
+          "worst_window_correct_rate": 0.9310043668122271
+        },
+        "dos_udp": {
+          "windows": 12,
+          "mean_window_correct_rate": 0.9988366925307745,
+          "worst_window_correct_rate": 0.9981961505853492
+        }
+      }
+    },
+    {
+      "model": "lightgbm",
+      "feature_set": "D",
+      "feature_count": 15,
+      "weighting": "class_balanced",
+      "fit_seconds": 2.6182863589983754,
+      "validation_prediction_seconds": 0.38046321799993166,
+      "model_bytes": 225215,
+      "native_model_bytes": 222878,
+      "model_path": "models/lightgbm_D.joblib",
+      "native_model_path": "models/lightgbm_D.txt",
+      "trees": 64,
+      "nodes": 3904,
+      "tn": 379,
+      "fp": 301,
+      "fn": 857,
+      "tp": 809491,
+      "accuracy": 0.9985721824647238,
+      "precision": 0.99962829961274,
+      "recall": 0.9989424296721903,
+      "fpr": 0.4426470588235294,
+      "f1": 0.9992852469539669,
+      "balanced_accuracy": 0.7781476854243304,
+      "mean_window_fpr": 0.44871725683180863,
+      "mean_window_attack_recall": 0.9970635958021221,
+      "window_balanced_accuracy": 0.7741731694851568,
+      "by_scenario": {
+        "benign": {
+          "windows": 12,
+          "mean_window_correct_rate": 0.5512827431681914,
+          "worst_window_correct_rate": 0.37209302325581395
+        },
+        "dos_tcp": {
+          "windows": 12,
+          "mean_window_correct_rate": 0.9949084693583324,
+          "worst_window_correct_rate": 0.9807860262008734
+        },
+        "dos_udp": {
+          "windows": 12,
+          "mean_window_correct_rate": 0.9992187222459115,
+          "worst_window_correct_rate": 0.9986110359507189
+        }
+      }
+    }
+  ]
+}
