@@ -25,12 +25,13 @@ CAPTURES = (
 )
 
 
-def scan_capture(path, window_seconds=5):
+def scan_capture(path, window_seconds=5, *, allow_truncated_tail=False):
     if window_seconds <= 0:
         raise ValueError("Window must be positive")
     counts = Counter()
     first = latest = previous = None
     total = backward = max_lag = cross_window_late = 0
+    truncated_tail = None
     window_us = window_seconds * 1_000_000
     with path.open("rb") as source:
         header = source.read(24)
@@ -44,6 +45,7 @@ def scan_capture(path, window_seconds=5):
             raise ValueError(f"Unsupported PCAP format: {path}")
         unpack = struct.Struct(endian + "IIII").unpack
         while True:
+            record_offset = source.tell()
             record = source.read(16)
             if not record:
                 break
@@ -52,8 +54,21 @@ def scan_capture(path, window_seconds=5):
             seconds, microseconds, captured, original = unpack(record)
             if microseconds >= 1_000_000 or captured > snaplen or captured > original:
                 raise ValueError(f"Invalid record header: {path}, packet {total + 1}")
-            if len(source.read(captured)) != captured:
-                raise ValueError(f"Truncated packet: {path}, packet {total + 1}")
+            payload = source.read(captured)
+            if len(payload) != captured:
+                if not allow_truncated_tail:
+                    raise ValueError(f"Truncated packet: {path}, packet {total + 1}")
+                timestamp = seconds * 1_000_000 + microseconds
+                if latest is not None and timestamp < latest:
+                    raise ValueError(f"Unordered truncated tail: {path}")
+                truncated_tail = {
+                    "record_number": total + 1,
+                    "record_offset": record_offset,
+                    "expected_captured_bytes": captured,
+                    "available_captured_bytes": len(payload),
+                    "timestamp_us": timestamp,
+                }
+                break
             timestamp = seconds * 1_000_000 + microseconds
             if previous is not None and timestamp < previous:
                 backward += 1
@@ -83,6 +98,8 @@ def scan_capture(path, window_seconds=5):
         "max_lag_behind_latest_us": max_lag,
         "late_packets_crossing_window": cross_window_late,
     }
+    if allow_truncated_tail:
+        report["truncated_tail"] = truncated_tail
     return report, counts
 
 
