@@ -39,3 +39,6 @@ Thumbs.db
 
 # Exported ML models
 /models/*.json
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
