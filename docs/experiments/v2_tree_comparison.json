@@ -1,0 +1,621 @@
+{
+  "parameters": {
+    "max_depth": 8,
+    "min_samples_leaf": 20,
+    "random_state": 42,
+    "criterion": "gini"
+  },
+  "training_rows": 2038244,
+  "validation_rows": 811028,
+  "training_windows": 72,
+  "validation_windows": 36,
+  "evaluation_scope": "validation only; scenario-level labels",
+  "selection_status": "no final model selected",
+  "results": [
+    {
+      "model": "always_attack",
+      "feature_set": null,
+      "weighting": null,
+      "tn": 0,
+      "fp": 680,
+      "fn": 0,
+      "tp": 810348,
+      "accuracy": 0.9991615579240174,
+      "precision": 0.9991615579240174,
+      "recall": 1.0,
+      "fpr": 1.0,
+      "f1": 0.9995806031420226,
+      "balanced_accuracy": 0.5,
+      "mean_window_fpr": 1.0,
+      "mean_window_attack_recall": 1.0,
+      "window_balanced_accuracy": 0.5,
+      "by_scenario": {
+        "benign": {
+          "windows": 12,
+          "mean_window_correct_rate": 0.0,
+          "worst_window_correct_rate": 0.0
+        },
+        "dos_tcp": {
+          "windows": 12,
+          "mean_window_correct_rate": 1.0,
+          "worst_window_correct_rate": 1.0
+        },
+        "dos_udp": {
+          "windows": 12,
+          "mean_window_correct_rate": 1.0,
+          "worst_window_correct_rate": 1.0
+        }
+      }
+    },
+    {
+      "model": "decision_tree",
+      "feature_set": "A",
+      "weighting": "unweighted",
+      "fit_seconds": 2.4529435899994496,
+      "validation_prediction_seconds": 0.03194454499953281,
+      "nodes": 145,
+      "depth": 8,
+      "feature_importance": {
+        "protocol": 0.0,
+        "duration_ms": 0.16605229439008717,
+        "total_packets": 0.0019366221540863704,
+        "forward_packets": 0.01731093996096175,
+        "backward_packets": 0.016979222849650692,
+        "total_bytes": 0.41227351315899247,
+        "forward_bytes": 0.09057642123203653,
+        "backward_bytes": 0.13065691460487514,
+        "mean_packet_size": 0.01043243683533872,
+        "min_packet_size": 0.027780848609035316,
+        "max_packet_size": 0.017773001306262554,
+        "syn_count": 0.026991490138217774,
+        "ack_count": 0.06286563559806069,
+        "fin_count": 0.01837065916239499,
+        "rst_count": 0.0
+      },
+      "tn": 208,
+      "fp": 472,
+      "fn": 200,
+      "tp": 810148,
+      "accuracy": 0.9991714219484408,
+      "precision": 0.9994177296390417,
+      "recall": 0.999753192455587,
+      "fpr": 0.6941176470588235,
+      "f1": 0.9995854329018217,
+      "balanced_accuracy": 0.6528177726983818,
+      "mean_window_fpr": 0.6990246096234956,
+      "mean_window_attack_recall": 0.9996901097404617,
+      "window_balanced_accuracy": 0.650332750058483,
+      "by_scenario": {
+        "benign": {
+          "windows": 12,
+          "mean_window_correct_rate": 0.30097539037650445,
+          "worst_window_correct_rate": 0.13953488372093023
+        },
+        "dos_tcp": {
+          "windows": 12,
+          "mean_window_correct_rate": 0.9996237998235369,
+          "worst_window_correct_rate": 0.9988260614361182
+        },
+        "dos_udp": {
+          "windows": 12,
+          "mean_window_correct_rate": 0.9997564196573862,
+          "worst_window_correct_rate": 0.9995632915340944
+        }
+      }
+    },
+    {
+      "model": "decision_tree",
+      "feature_set": "A",
+      "weighting": "class_balanced",
+      "fit_seconds": 2.0926584110002295,
+      "validation_prediction_seconds": 0.031149189000643673,
+      "nodes": 87,
+      "depth": 8,
+      "feature_importance": {
+        "protocol": 0.001684601941474458,
+        "duration_ms": 7.169870083321585e-05,
+        "total_packets": 0.0,
+        "forward_packets": 0.0,
+        "backward_packets": 0.24208032238334815,
+        "total_bytes": 0.5725666888085769,
+        "forward_bytes": 0.00017073215440824028,
+        "backward_bytes": 3.4098323740820626e-08,
+        "mean_packet_size": 0.04822909663408298,
+        "min_packet_size": 4.298227639996151e-05,
+        "max_packet_size": 0.07058766407793274,
+        "syn_count": 0.01819624786452421,
+        "ack_count": 0.015361414956867747,
+        "fin_count": 3.737376009166371e-05,
+        "rst_count": 0.030971142343136162
+      },
+      "tn": 673,
+      "fp": 7,
+      "fn": 1993,
+      "tp": 808355,
+      "accuracy": 0.9975339938941689,
+      "precision": 0.9999913405132849,
+      "recall": 0.9975405628199243,
+      "fpr": 0.010294117647058823,
+      "f1": 0.9987644482334699,
+      "balanced_accuracy": 0.9936232225864328,
+      "mean_window_fpr": 0.010136171782198722,
+      "mean_window_attack_recall": 0.9903301998400652,
+      "window_balanced_accuracy": 0.9900970140289332,
+      "by_scenario": {
+        "benign": {
+          "windows": 12,
+          "mean_window_correct_rate": 0.9898638282178013,
+          "worst_window_correct_rate": 0.9642857142857143
+        },
+        "dos_tcp": {
+          "windows": 12,
+          "mean_window_correct_rate": 0.9819706398840444,
+          "worst_window_correct_rate": 0.9231441048034934
+        },
+        "dos_udp": {
+          "windows": 12,
+          "mean_window_correct_rate": 0.9986897597960862,
+          "worst_window_correct_rate": 0.9981420351029097
+        }
+      }
+    },
+    {
+      "model": "decision_tree",
+      "feature_set": "A",
+      "weighting": "class_window_balanced",
+      "fit_seconds": 2.074382030000379,
+      "validation_prediction_seconds": 0.032700029999432445,
+      "nodes": 91,
+      "depth": 8,
+      "feature_importance": {
+        "protocol": 0.014580559643394567,
+        "duration_ms": 0.0007793551008399032,
+        "total_packets": 0.0008155210377952917,
+        "forward_packets": 0.0003733251075788913,
+        "backward_packets": 4.711937089411e-06,
+        "total_bytes": 0.5871166716885483,
+        "forward_bytes": 0.00225040358483867,
+        "backward_bytes": 0.2261050062181398,
+        "mean_packet_size": 1.975106275744236e-05,
+        "min_packet_size": 0.045341137807633734,
+        "max_packet_size": 0.057221019556882864,
+        "syn_count": 0.017808469089730803,
+        "ack_count": 0.0044491494322555555,
+        "fin_count": 0.005305392609109415,
+        "rst_count": 0.037829526123405434
+      },
+      "tn": 669,
+      "fp": 11,
+      "fn": 1643,
+      "tp": 808705,
+      "accuracy": 0.9979606129504777,
+      "precision": 0.9999863981917014,
+      "recall": 0.997972476022647,
+      "fpr": 0.016176470588235296,
+      "f1": 0.9989784221006706,
+      "balanced_accuracy": 0.9908980027172059,
+      "mean_window_fpr": 0.015982213902750453,
+      "mean_window_attack_recall": 0.9931133897233085,
+      "window_balanced_accuracy": 0.988565587910279,
+      "by_scenario": {
+        "benign": {
+          "windows": 12,
+          "mean_window_correct_rate": 0.9840177860972495,
+          "worst_window_correct_rate": 0.9558823529411765
+        },
+        "dos_tcp": {
+          "windows": 12,
+          "mean_window_correct_rate": 0.9874956587492143,
+          "worst_window_correct_rate": 0.9458515283842794
+        },
+        "dos_udp": {
+          "windows": 12,
+          "mean_window_correct_rate": 0.9987311206974029,
+          "worst_window_correct_rate": 0.9981781120912027
+        }
+      }
+    },
+    {
+      "model": "decision_tree",
+      "feature_set": "B",
+      "weighting": "unweighted",
+      "fit_seconds": 4.974938141999701,
+      "validation_prediction_seconds": 0.03742236000016419,
+      "nodes": 147,
+      "depth": 8,
+      "feature_importance": {
+        "protocol": 0.0,
+        "duration_ms": 0.14313754678014057,
+        "total_packets": 0.0008885337712634574,
+        "forward_packets": 0.0,
+        "backward_packets": 0.0,
+        "total_bytes": 0.3967690744218222,
+        "forward_bytes": 0.09371381397202147,
+        "backward_bytes": 0.14493832166195084,
+        "mean_packet_size": 0.009663804266102876,
+        "min_packet_size": 0.001168420900757987,
+        "max_packet_size": 0.028045195678362313,
+        "syn_count": 0.021296258309448465,
+        "ack_count": 0.043386996176890576,
+        "fin_count": 6.125342683670379e-05,
+        "rst_count": 0.0,
+        "flow_packets_per_window_second": 0.0015349840589568506,
+        "flow_bytes_per_window_second": 0.0058671873641501305,
+        "mean_interarrival_ms": 0.03699432199732917,
+        "packet_size_std": 0.044762922410308624,
+        "forward_packet_ratio": 0.010652391159398667,
+        "syn_ratio": 0.001783603724708617,
+        "ack_ratio": 0.015335369919550515,
+        "rst_ratio": 0.0
+      },
+      "tn": 238,
+      "fp": 442,
+      "fn": 205,
+      "tp": 810143,
+      "accuracy": 0.9992022470247637,
+      "precision": 0.9994547148047398,
+      "recall": 0.9997470222669766,
+      "fpr": 0.65,
+      "f1": 0.9996008471664158,
+      "balanced_accuracy": 0.6748735111334883,
+      "mean_window_fpr": 0.6533685317414328,
+      "mean_window_attack_recall": 0.999503030158734,
+      "window_balanced_accuracy": 0.6730672492086506,
+      "by_scenario": {
+        "benign": {
+          "windows": 12,
+          "mean_window_correct_rate": 0.3466314682585671,
+          "worst_window_correct_rate": 0.23214285714285715
+        },
+        "dos_tcp": {
+          "windows": 12,
+          "mean_window_correct_rate": 0.9992373095912215,
+          "worst_window_correct_rate": 0.9973799126637555
+        },
+        "dos_udp": {
+          "windows": 12,
+          "mean_window_correct_rate": 0.999768750726246,
+          "worst_window_correct_rate": 0.9995632915340944
+        }
+      }
+    },
+    {
+      "model": "decision_tree",
+      "feature_set": "B",
+      "weighting": "class_balanced",
+      "fit_seconds": 3.7207580519998373,
+      "validation_prediction_seconds": 0.035006807999707235,
+      "nodes": 81,
+      "depth": 8,
+      "feature_importance": {
+        "protocol": 0.001684257470732004,
+        "duration_ms": 1.8102593285421342e-06,
+        "total_packets": 0.0,
+        "forward_packets": 0.0,
+        "backward_packets": 0.0,
+        "total_bytes": 0.572477211012024,
+        "forward_bytes": 0.00017178630471750692,
+        "backward_bytes": 0.0,
+        "mean_packet_size": 0.05330449084952425,
+        "min_packet_size": 4.253259924780042e-05,
+        "max_packet_size": 0.06543767776911717,
+        "syn_count": 0.01819252875446356,
+        "ack_count": 0.0,
+        "fin_count": 3.687681986183447e-05,
+        "rst_count": 0.0,
+        "flow_packets_per_window_second": 0.0,
+        "flow_bytes_per_window_second": 0.0,
+        "mean_interarrival_ms": 0.00011817078986443434,
+        "packet_size_std": 0.0001263996299372895,
+        "forward_packet_ratio": 0.24208369583538444,
+        "syn_ratio": 2.9873160239162983e-07,
+        "ack_ratio": 0.015357640017924112,
+        "rst_ratio": 0.030964623156270674
+      },
+      "tn": 673,
+      "fp": 7,
+      "fn": 1923,
+      "tp": 808425,
+      "accuracy": 0.997620304107873,
+      "precision": 0.9999913412630871,
+      "recall": 0.9976269454604688,
+      "fpr": 0.010294117647058823,
+      "f1": 0.9988077441035842,
+      "balanced_accuracy": 0.9936664139067051,
+      "mean_window_fpr": 0.010136171782198722,
+      "mean_window_attack_recall": 0.9905389969035984,
+      "window_balanced_accuracy": 0.9902014125606998,
+      "by_scenario": {
+        "benign": {
+          "windows": 12,
+          "mean_window_correct_rate": 0.9898638282178013,
+          "worst_window_correct_rate": 0.9642857142857143
+        },
+        "dos_tcp": {
+          "windows": 12,
+          "mean_window_correct_rate": 0.9823467665513456,
+          "worst_window_correct_rate": 0.9240174672489083
+        },
+        "dos_udp": {
+          "windows": 12,
+          "mean_window_correct_rate": 0.9987312272558512,
+          "worst_window_correct_rate": 0.9981781120912027
+        }
+      }
+    },
+    {
+      "model": "decision_tree",
+      "feature_set": "B",
+      "weighting": "class_window_balanced",
+      "fit_seconds": 3.451197458000024,
+      "validation_prediction_seconds": 0.03474026099956973,
+      "nodes": 83,
+      "depth": 8,
+      "feature_importance": {
+        "protocol": 0.014585114022799103,
+        "duration_ms": 0.0003519560756539239,
+        "total_packets": 0.0,
+        "forward_packets": 0.0,
+        "backward_packets": 0.0,
+        "total_bytes": 0.5849349009878567,
+        "forward_bytes": 0.00026845807000342917,
+        "backward_bytes": 0.0,
+        "mean_packet_size": 0.05723753134668696,
+        "min_packet_size": 0.046720933436325184,
+        "max_packet_size": 1.8915813149733234e-05,
+        "syn_count": 0.0010083599323454854,
+        "ack_count": 0.004040809544120779,
+        "fin_count": 0.005306950743322398,
+        "rst_count": 0.0,
+        "flow_packets_per_window_second": 0.0,
+        "flow_bytes_per_window_second": 0.0029663512181423426,
+        "mean_interarrival_ms": 0.0012487910112055267,
+        "packet_size_std": 0.0,
+        "forward_packet_ratio": 0.2262665277331507,
+        "syn_ratio": 0.016793994952977315,
+        "ack_ratio": 0.0004096464097527684,
+        "rst_ratio": 0.037840758702507735
+      },
+      "tn": 670,
+      "fp": 10,
+      "fn": 1666,
+      "tp": 808682,
+      "accuracy": 0.9979334868833135,
+      "precision": 0.9999876343527573,
+      "recall": 0.9979440931550395,
+      "fpr": 0.014705882352941176,
+      "f1": 0.9989648186579702,
+      "balanced_accuracy": 0.9916191054010493,
+      "mean_window_fpr": 0.014756723706672026,
+      "mean_window_attack_recall": 0.9929090599364642,
+      "window_balanced_accuracy": 0.9890761681148961,
+      "by_scenario": {
+        "benign": {
+          "windows": 12,
+          "mean_window_correct_rate": 0.985243276293328,
+          "worst_window_correct_rate": 0.9629629629629629
+        },
+        "dos_tcp": {
+          "windows": 12,
+          "mean_window_correct_rate": 0.9870989278189987,
+          "worst_window_correct_rate": 0.9432314410480349
+        },
+        "dos_udp": {
+          "windows": 12,
+          "mean_window_correct_rate": 0.9987191920539292,
+          "worst_window_correct_rate": 0.9981600735970562
+        }
+      }
+    },
+    {
+      "model": "decision_tree",
+      "feature_set": "C",
+      "weighting": "unweighted",
+      "fit_seconds": 1.0339314940001714,
+      "validation_prediction_seconds": 0.029728833999797644,
+      "nodes": 7,
+      "depth": 3,
+      "feature_importance": {
+        "protocol": 0.0,
+        "duration_ms": 0.0,
+        "total_packets": 0.0,
+        "forward_packets": 0.0,
+        "backward_packets": 0.0,
+        "total_bytes": 0.0,
+        "forward_bytes": 0.0,
+        "backward_bytes": 0.0,
+        "mean_packet_size": 0.0,
+        "min_packet_size": 0.0,
+        "max_packet_size": 0.0012213955701713393,
+        "syn_count": 0.0,
+        "ack_count": 0.0,
+        "fin_count": 0.0,
+        "rst_count": 0.0,
+        "flow_packets_per_window_second": 0.0,
+        "flow_bytes_per_window_second": 0.0,
+        "mean_interarrival_ms": 0.0,
+        "packet_size_std": 0.0,
+        "forward_packet_ratio": 0.0,
+        "syn_ratio": 0.0,
+        "ack_ratio": 0.0,
+        "rst_ratio": 0.0,
+        "window_packets_per_second": 0.0,
+        "window_bytes_per_second": 0.0,
+        "window_active_flows": 0.9987786044298286,
+        "window_single_packet_flow_ratio": 0.0,
+        "window_syn_ratio": 0.0,
+        "window_udp_ratio": 0.0
+      },
+      "tn": 680,
+      "fp": 0,
+      "fn": 0,
+      "tp": 810348,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "f1": 1.0,
+      "balanced_accuracy": 1.0,
+      "mean_window_fpr": 0.0,
+      "mean_window_attack_recall": 1.0,
+      "window_balanced_accuracy": 1.0,
+      "by_scenario": {
+        "benign": {
+          "windows": 12,
+          "mean_window_correct_rate": 1.0,
+          "worst_window_correct_rate": 1.0
+        },
+        "dos_tcp": {
+          "windows": 12,
+          "mean_window_correct_rate": 1.0,
+          "worst_window_correct_rate": 1.0
+        },
+        "dos_udp": {
+          "windows": 12,
+          "mean_window_correct_rate": 1.0,
+          "worst_window_correct_rate": 1.0
+        }
+      }
+    },
+    {
+      "model": "decision_tree",
+      "feature_set": "C",
+      "weighting": "class_balanced",
+      "fit_seconds": 1.0394693199996254,
+      "validation_prediction_seconds": 0.029845359999853827,
+      "nodes": 7,
+      "depth": 3,
+      "feature_importance": {
+        "protocol": 0.0,
+        "duration_ms": 0.0,
+        "total_packets": 0.0,
+        "forward_packets": 0.0,
+        "backward_packets": 0.0,
+        "total_bytes": 0.0,
+        "forward_bytes": 0.0,
+        "backward_bytes": 0.0,
+        "mean_packet_size": 0.0,
+        "min_packet_size": 0.0,
+        "max_packet_size": 2.688108097516872e-09,
+        "syn_count": 0.0,
+        "ack_count": 0.0,
+        "fin_count": 0.0,
+        "rst_count": 0.0,
+        "flow_packets_per_window_second": 0.0,
+        "flow_bytes_per_window_second": 0.0,
+        "mean_interarrival_ms": 0.0,
+        "packet_size_std": 0.0,
+        "forward_packet_ratio": 0.0,
+        "syn_ratio": 0.0,
+        "ack_ratio": 0.0,
+        "rst_ratio": 0.0,
+        "window_packets_per_second": 0.0,
+        "window_bytes_per_second": 0.0,
+        "window_active_flows": 0.9999999973118919,
+        "window_single_packet_flow_ratio": 0.0,
+        "window_syn_ratio": 0.0,
+        "window_udp_ratio": 0.0
+      },
+      "tn": 680,
+      "fp": 0,
+      "fn": 0,
+      "tp": 810348,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "f1": 1.0,
+      "balanced_accuracy": 1.0,
+      "mean_window_fpr": 0.0,
+      "mean_window_attack_recall": 1.0,
+      "window_balanced_accuracy": 1.0,
+      "by_scenario": {
+        "benign": {
+          "windows": 12,
+          "mean_window_correct_rate": 1.0,
+          "worst_window_correct_rate": 1.0
+        },
+        "dos_tcp": {
+          "windows": 12,
+          "mean_window_correct_rate": 1.0,
+          "worst_window_correct_rate": 1.0
+        },
+        "dos_udp": {
+          "windows": 12,
+          "mean_window_correct_rate": 1.0,
+          "worst_window_correct_rate": 1.0
+        }
+      }
+    },
+    {
+      "model": "decision_tree",
+      "feature_set": "C",
+      "weighting": "class_window_balanced",
+      "fit_seconds": 1.037388460999864,
+      "validation_prediction_seconds": 0.029645359999449283,
+      "nodes": 7,
+      "depth": 3,
+      "feature_importance": {
+        "protocol": 0.0,
+        "duration_ms": 0.0,
+        "total_packets": 0.0,
+        "forward_packets": 0.0,
+        "backward_packets": 0.0,
+        "total_bytes": 0.0,
+        "forward_bytes": 0.0,
+        "backward_bytes": 0.0,
+        "mean_packet_size": 0.0,
+        "min_packet_size": 0.0,
+        "max_packet_size": 0.012586805555253594,
+        "syn_count": 0.0,
+        "ack_count": 0.0,
+        "fin_count": 0.0,
+        "rst_count": 0.0,
+        "flow_packets_per_window_second": 0.0,
+        "flow_bytes_per_window_second": 0.0,
+        "mean_interarrival_ms": 0.0,
+        "packet_size_std": 0.0,
+        "forward_packet_ratio": 0.0,
+        "syn_ratio": 0.0,
+        "ack_ratio": 0.0,
+        "rst_ratio": 0.0,
+        "window_packets_per_second": 0.9741709183679661,
+        "window_bytes_per_second": 0.01324227607678026,
+        "window_active_flows": 0.0,
+        "window_single_packet_flow_ratio": 0.0,
+        "window_syn_ratio": 0.0,
+        "window_udp_ratio": 0.0
+      },
+      "tn": 680,
+      "fp": 0,
+      "fn": 0,
+      "tp": 810348,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "fpr": 0.0,
+      "f1": 1.0,
+      "balanced_accuracy": 1.0,
+      "mean_window_fpr": 0.0,
+      "mean_window_attack_recall": 1.0,
+      "window_balanced_accuracy": 1.0,
+      "by_scenario": {
+        "benign": {
+          "windows": 12,
+          "mean_window_correct_rate": 1.0,
+          "worst_window_correct_rate": 1.0
+        },
+        "dos_tcp": {
+          "windows": 12,
+          "mean_window_correct_rate": 1.0,
+          "worst_window_correct_rate": 1.0
+        },
+        "dos_udp": {
+          "windows": 12,
+          "mean_window_correct_rate": 1.0,
+          "worst_window_correct_rate": 1.0
+        }
+      }
+    }
+  ]
+}
